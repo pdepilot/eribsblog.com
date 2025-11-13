@@ -1,0 +1,1143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: rgb(46, 0, 107);
+  --secondary: #e60000;
+  --accent: #ffcc00;
+  --light: #f9f9f9;
+  --dark: #111;
+  --gray: #555;
+  --light-gray: #f1f1f1;
+  --transition: all 0.3s ease;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.15);
+  --sports-blue: #0066cc;
+  --sports-red: #cc0000;
+  --sports-green: #008450;
+  --football-green: #008450;
+  --premier-league-purple: #38003c;
+  --laliga-orange: #eb5c20;
+  --serie-a-blue: #0066a1;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+/* Header section */
+.top-bar {
+  background: var(--primary);
+  padding: 8px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 40px;
+}
+
+.top-bar-left {
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 2;
+  position: relative;
+}
+
+.date-time {
+  display: flex;
+  gap: 15px;
+}
+
+.weather-ticker-container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.weather-ticker {
+  display: flex;
+  gap: 40px;
+  animation: ticker-scroll 50s linear infinite;
+  padding: 0 20px;
+  white-space: nowrap;
+}
+
+.social-icons {
+  background: rgba(243, 8, 8, 0);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  font-weight: 600;
+  display: flex;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.social-icons a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 1001;
+}
+
+.logo span {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.logo p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.header-tagline {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.header-subtitle {
+  font-size: 0.9rem;
+  color: var(--gray);
+  max-width: 500px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-btn,
+.video-btn,
+.subscribe-btn-header {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.search-btn:hover,
+.video-btn:hover,
+.subscribe-btn-header:hover {
+  background-color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.subscribe-btn-header {
+  background-color: var(--accent);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Navigation */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1002;
+  position: relative;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--primary);
+  border-radius: 3px;
+  transition: var(--transition);
+  transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+.nav-bar {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: var(--light-gray);
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 5px;
+  position: sticky;
+  top: 115px;
+  z-index: 999;
+  transition: var(--transition);
+}
+
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-bar a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-bar a.active {
+  font-size: 1.2rem;
+  padding: 10px 14px;
+  background: rgb(46, 0, 107);
+  color: var(--light);
+  border-left: 4px solid var(--secondary);
+}
+
+.nav-bar a:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.mobile-menu-close {
+  display: none;
+}
+
+/* Live Football Ticker */
+.football-ticker {
+  background: linear-gradient(
+    90deg,
+    var(--premier-league-purple) 0%,
+    var(--sports-red) 100%
+  );
+  color: white;
+  padding: 15px 0;
+  overflow: hidden;
+  position: relative;
+  font-family: "Courier New", monospace;
+}
+
+.football-ticker-wrapper {
+  display: flex;
+  width: max-content;
+  animation: football-ticker-scroll 120s linear infinite;
+}
+
+.football-item {
+  padding: 0 40px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.live-badge {
+  background: var(--sports-red);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+@keyframes football-ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Football Hero Section */
+.football-hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--premier-league-purple) 0%,
+    var(--sports-red) 50%,
+    var(--laliga-orange) 100%
+  );
+  color: white;
+  padding: 40px 20px;
+}
+
+.particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: float 15s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1000px) translateX(500px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.football-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  text-align: center;
+}
+
+.football-hero h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(45deg, #fff, #ffcc00, #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.football-hero p {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* Live Matches Section */
+.live-matches-section {
+  padding: 80px 20px;
+  background: var(--light);
+}
+
+.matches-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.matches-title {
+  font-size: 2.5rem;
+  color: var(--sports-blue);
+  margin-bottom: 15px;
+}
+
+.matches-subtitle {
+  font-size: 1.2rem;
+  color: var(--gray);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.leagues-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.league-tab {
+  background: white;
+  border: 2px solid var(--light-gray);
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.league-tab.active {
+  background: var(--premier-league-purple);
+  color: white;
+  border-color: var(--premier-league-purple);
+}
+
+.league-tab:hover:not(.active) {
+  border-color: var(--sports-blue);
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.match-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border-left: 5px solid var(--sports-blue);
+}
+
+.match-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.match-card.live {
+  border-left-color: var(--sports-red);
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.match-competition {
+  font-weight: 600;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.match-status {
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-weight: 600;
+}
+
+.status-live {
+  background: var(--sports-red);
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.status-upcoming {
+  background: var(--sports-blue);
+  color: white;
+}
+
+.status-finished {
+  background: var(--sports-green);
+  color: white;
+}
+
+.match-teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40%;
+}
+
+.team-logo {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: white;
+  padding: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-name {
+  font-weight: 600;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.match-score {
+  font-weight: bold;
+  font-size: 1.8rem;
+  margin: 0 15px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.match-time {
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.match-events {
+  border-top: 1px solid var(--light-gray);
+  padding-top: 15px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.event-time {
+  font-weight: 600;
+  margin-right: 10px;
+  min-width: 25px;
+}
+
+.event-icon {
+  margin-right: 8px;
+  color: var(--sports-red);
+}
+
+.event-team {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+/* Leagues Standings */
+.standings-section {
+  padding: 80px 20px;
+  background: white;
+}
+
+.standings-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.standings-title {
+  font-size: 2.5rem;
+  color: var(--sports-blue);
+  margin-bottom: 15px;
+}
+
+.standings-subtitle {
+  font-size: 1.2rem;
+  color: var(--gray);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.standings-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: var(--shadow);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.standings-table th {
+  background: var(--premier-league-purple);
+  color: white;
+  padding: 15px 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.standings-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.standings-table tr:hover {
+  background: #f9f9f9;
+}
+
+.team-row {
+  display: flex;
+  align-items: center;
+}
+
+.team-position {
+  font-weight: bold;
+  margin-right: 10px;
+  width: 25px;
+  text-align: center;
+}
+
+.team-logo-small {
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+/* Loading Indicator */
+.loading-indicator {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--sports-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--dark);
+  color: #fff;
+  padding: 60px 20px 20px;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 180px;
+  margin-bottom: 30px;
+}
+
+.footer-column h3 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-column h3::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column li {
+  margin: 12px 0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.footer-column li:hover {
+  color: var(--accent);
+  transform: translateX(5px);
+}
+
+.search-subscribe {
+  max-width: 280px;
+}
+
+.search-bar {
+  display: flex;
+  background: #333;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  padding: 12px 15px;
+  background: #333;
+  color: #fff;
+}
+
+.search-bar button {
+  background: var(--primary);
+  border: none;
+  padding: 12px 15px;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-bar button:hover {
+  background: var(--secondary);
+}
+
+.subscribe-btn {
+  background: var(--accent);
+  color: var(--dark);
+  padding: 12px 20px;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.subscribe-btn:hover {
+  background: #ffd633;
+  transform: translateY(-2px);
+}
+
+.footer-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.footer-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #333;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+.footer-icons a:hover {
+  background: var(--primary);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.footer-links {
+  margin-top: 15px;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background: var(--secondary);
+  transform: translateY(-3px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .social-icons {
+    display: none;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  .nav-bar {
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 85%;
+    max-width: 320px;
+    height: 100vh;
+    background: white;
+    padding: 80px 20px 20px;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 1001;
+    overflow-y: auto;
+    border: none;
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .nav-bar.active {
+    right: 0;
+  }
+
+  .mobile-menu-close {
+    display: flex;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 1003;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .mobile-menu-close:hover {
+    background: var(--secondary);
+    transform: scale(1.1);
+  }
+
+  .nav-bar a {
+    display: block;
+    padding: 18px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    margin: 0;
+    border-radius: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--dark);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-bar a:last-child {
+    border-bottom: none;
+  }
+
+  .nav-bar a.active {
+    color: var(--light);
+    background-color: rgba(107, 0, 0, 0.87);
+    border-left: 4px solid var(--primary);
+  }
+
+  .nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Football Hero Mobile Adjustments */
+  .football-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .football-hero p {
+    font-size: 1.1rem;
+  }
+
+  .matches-title,
+  .standings-title {
+    font-size: 2rem;
+  }
+
+  .matches-subtitle,
+  .standings-subtitle {
+    font-size: 1rem;
+  }
+
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .football-item {
+    font-size: 0.9rem;
+    padding: 0 20px;
+  }
+
+  .team-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .match-score {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .football-hero {
+    padding: 40px 15px;
+    min-height: 60vh;
+  }
+
+  .football-hero h1 {
+    font-size: 2rem;
+  }
+
+  .leagues-tabs {
+    gap: 10px;
+  }
+
+  .league-tab {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+
+  .football-item {
+    font-size: 0.8rem;
+    padding: 0 15px;
+  }
+}
+
+/* Refresh Button */
+.refresh-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  margin: 10px auto;
+}
+
+.refresh-btn:hover {
+  background-color: var(--secondary);
+}
+
+.refresh-btn:disabled {
+  background-color: var(--gray);
+  cursor: not-allowed;
+}
+
+.refresh-btn.loading {
+  background-color: var(--gray);
+}
+
+.refresh-btn.loading i {
+  animation: spin 1s linear infinite;
+}
+
+/* Last Updated Time */
+.last-updated {
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* API Error Message */
+.api-error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 20px;
+  text-align: center;
+  border-left: 4px solid #f44336;
+}
+
+.api-error i {
+  margin-right: 10px;
+}

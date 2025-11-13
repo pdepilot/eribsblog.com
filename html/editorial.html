@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial | ERIBS Blog - Revolutionary Perspectives</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #f39c12;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --gold: #d4af37;
+            --bronze: #cd7f32;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.15);
+            --gradient-primary: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --gradient-secondary: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            --gradient-accent: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f7ef8a 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        .editorial-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Scroll reveal animation classes */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        .reveal-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-item.reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-item.reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-item.reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-item.reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .reveal-item.reveal-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .reveal-item.reveal-delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        .reveal-item.reveal-delay-7 {
+            transition-delay: 0.7s;
+        }
+
+        .reveal-item.reveal-delay-8 {
+            transition-delay: 0.8s;
+        }
+
+        .reveal-item.reveal-delay-9 {
+            transition-delay: 0.9s;
+        }
+
+        .reveal-item.reveal-delay-10 {
+            transition-delay: 1s;
+        }
+
+        .reveal-item.reveal-scale {
+            transform: translateY(50px) scale(0.9);
+        }
+
+        .reveal-item.reveal-scale.revealed {
+            transform: translateY(0) scale(1);
+        }
+
+        .reveal-item.reveal-left {
+            transform: translateX(-100px);
+        }
+
+        .reveal-item.reveal-left.revealed {
+            transform: translateX(0);
+        }
+
+        .reveal-item.reveal-right {
+            transform: translateX(100px);
+        }
+
+        .reveal-item.reveal-right.revealed {
+            transform: translateX(0);
+        }
+
+        .reveal-item.reveal-rotate {
+            transform: translateY(50px) rotate(5deg);
+        }
+
+        .reveal-item.reveal-rotate.revealed {
+            transform: translateY(0) rotate(0);
+        }
+
+        .reveal-item.reveal-blur {
+            filter: blur(10px);
+        }
+
+        .reveal-item.reveal-blur.revealed {
+            filter: blur(0);
+        }
+
+        /* Stagger animation for grid items */
+        .reveal-stagger .reveal-item:nth-child(1) { transition-delay: 0.1s; }
+        .reveal-stagger .reveal-item:nth-child(2) { transition-delay: 0.2s; }
+        .reveal-stagger .reveal-item:nth-child(3) { transition-delay: 0.3s; }
+        .reveal-stagger .reveal-item:nth-child(4) { transition-delay: 0.4s; }
+        .reveal-stagger .reveal-item:nth-child(5) { transition-delay: 0.5s; }
+        .reveal-stagger .reveal-item:nth-child(6) { transition-delay: 0.6s; }
+
+        /* Header - Reusing from main site */
+        .top-bar {
+            background: var(--primary);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 40px;
+        }
+
+        .top-bar-left {
+            background: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .date-time {
+            display: flex;
+            gap: 15px;
+        }
+
+        .weather-ticker-container {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .weather-ticker {
+            display: flex;
+            gap: 40px;
+            animation: ticker-scroll 50s linear infinite;
+            padding: 0 20px;
+            white-space: nowrap;
+        }
+
+        .social-icons {
+            background: rgba(243, 8, 8, 0);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            font-weight: 600;
+            display: flex;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 1001;
+        }
+
+        .logo span {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .header-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .header-tagline {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--gray);
+            max-width: 500px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-btn,
+        .video-btn,
+        .subscribe-btn-header {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .search-btn:hover,
+        .video-btn:hover,
+        .subscribe-btn-header:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .subscribe-btn-header {
+            background-color: var(--accent);
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Navigation */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1002;
+            position: relative;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        .nav-bar {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background-color: var(--light-gray);
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 5px;
+            position: sticky;
+            top: 115px;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-bar a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-bar a.active {
+            font-size: 1.2rem;
+            padding: 10px 14px;
+            background: var(--primary);
+            color: var(--light);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .nav-bar a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-close {
+            display: none;
+        }
+
+        /* Editorial Hero Section */
+        .editorial-hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .editorial-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><path fill="white" d="M100,100 C200,50 300,150 400,200 C500,250 600,200 700,150 C800,100 900,50 900,150 C900,250 800,350 700,450 C600,550 500,650 400,750 C300,850 200,900 100,850 C0,800 0,650 100,550 C200,450 300,350 400,250 C500,150 600,100 500,200 C400,300 300,400 200,500 C100,600 0,700 100,800 C200,900 300,950 400,900 C500,850 600,750 700,650 C800,550 900,450 900,350 C900,250 800,150 700,100 C600,50 500,0 400,50 C300,100 200,150 100,100 Z"/></svg>') no-repeat center center;
+            background-size: cover;
+        }
+
+        .editorial-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .editorial-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #fff, var(--gold), #fff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease infinite;
+        }
+
+        .editorial-hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .editorial-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .editorial-stat {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 180px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .editorial-stat:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .editorial-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .editorial-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Featured Editorial Section */
+        .featured-editorial {
+            padding: 100px 20px;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .featured-card.featured-main {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .featured-image {
+            height: 300px;
+            width: 100%;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-card.featured-main .featured-image {
+            height: 100%;
+        }
+
+        .editorial-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gradient-gold);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .featured-content {
+            padding: 30px;
+        }
+
+        .featured-card.featured-main .featured-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .editorial-category {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .editorial-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .featured-card.featured-main .editorial-title {
+            font-size: 2.5rem;
+        }
+
+        .editorial-excerpt {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .editorial-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .editorial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-secondary);
+        }
+
+        /* Opinion Spectrum */
+        .opinion-spectrum {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .spectrum-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--light);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .spectrum-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .spectrum-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .spectrum-visual {
+            display: flex;
+            height: 80px;
+            margin-bottom: 40px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .spectrum-segment {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .spectrum-segment:hover {
+            flex: 1.2;
+        }
+
+        .spectrum-left {
+            background: var(--gradient-secondary);
+        }
+
+        .spectrum-center-left {
+            background: linear-gradient(135deg, #e74c3c 0%, #f39c12 100%);
+        }
+
+        .spectrum-center {
+            background: var(--gradient-accent);
+        }
+
+        .spectrum-center-right {
+            background: linear-gradient(135deg, #f39c12 0%, #3498db 100%);
+        }
+
+        .spectrum-right {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+        }
+
+        .spectrum-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .spectrum-opinion {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .spectrum-opinion:nth-child(2) {
+            border-left-color: #f39c12;
+        }
+
+        .spectrum-opinion:nth-child(3) {
+            border-left-color: #3498db;
+        }
+
+        .spectrum-opinion:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .opinion-stance {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .opinion-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .opinion-excerpt {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Editorial Board */
+        .editorial-board {
+            padding: 100px 20px;
+            background: var(--light);
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .board-member {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .board-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-gold);
+        }
+
+        .board-member:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            border: 5px solid var(--light);
+            box-shadow: var(--shadow);
+        }
+
+        .member-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .member-role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .member-bio {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .member-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .member-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Editorial Timeline */
+        .editorial-timeline {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid white;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -10px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid white;
+        }
+
+        .timeline-marker {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 0 0 8px white;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .timeline-description {
+            color: var(--gray);
+        }
+
+        /* Write for Us CTA */
+        .write-for-us {
+            padding: 100px 20px;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .write-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .write-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+        }
+
+        .write-description {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .write-btn {
+            background: var(--gradient-gold);
+            color: var(--dark);
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .write-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--dark);
+            color: #fff;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 180px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column li {
+            margin: 12px 0;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-column li:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .search-subscribe {
+            max-width: 280px;
+        }
+
+        .search-bar {
+            display: flex;
+            background: #333;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 12px 15px;
+            background: #333;
+            color: #fff;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 12px 15px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background: var(--secondary);
+        }
+
+        .subscribe-btn {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 12px 20px;
+            width: 100%;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .subscribe-btn:hover {
+            background: #ffd633;
+            transform: translateY(-2px);
+        }
+
+        .footer-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .footer-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .social-icons{
+                display: none;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            .nav-bar {
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 85%;
+                max-width: 320px;
+                height: 100vh;
+                background: white;
+                padding: 80px 20px 20px;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+                transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                z-index: 1001;
+                overflow-y: auto;
+                border: none;
+                justify-content: flex-start;
+                gap: 0;
+            }
+
+            .nav-bar.active {
+                right: 0;
+            }
+
+            .mobile-menu-close {
+                display: flex;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                background: var(--primary);
+                color: white;
+                border: none;
+                border-radius: 50%;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                cursor: pointer;
+                transition: var(--transition);
+                z-index: 1003;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .mobile-menu-close:hover {
+                background: var(--secondary);
+                transform: scale(1.1);
+            }
+
+            .nav-bar a {
+                display: block;
+                padding: 18px 15px;
+                border-bottom: 1px solid #f0f0f0;
+                margin: 0;
+                border-radius: 0;
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: var(--dark);
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .nav-bar a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-bar a.active {
+                color: var(--light);
+                background-color: var(--primary);
+                border-left: 4px solid var(--primary);
+            }
+
+            .nav-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            /* Editorial Mobile Adjustments */
+            .editorial-hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .editorial-hero p {
+                font-size: 1.2rem;
+            }
+
+            .editorial-stats {
+                gap: 20px;
+            }
+
+            .editorial-stat {
+                min-width: 140px;
+                padding: 20px;
+            }
+
+            .editorial-number {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .featured-card.featured-main {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-card.featured-main .editorial-title {
+                font-size: 1.8rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                margin-bottom: 40px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                display: none;
+            }
+
+            .timeline-marker {
+                left: 30px;
+            }
+
+            .write-title {
+                font-size: 2.5rem;
+            }
+
+            .write-description {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .editorial-hero {
+                padding: 60px 15px;
+                min-height: 80vh;
+            }
+
+            .editorial-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .editorial-stat {
+                min-width: 120px;
+                padding: 15px;
+            }
+
+            .editorial-number {
+                font-size: 1.8rem;
+            }
+
+            .spectrum-visual {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .spectrum-segment {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header section -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="date-time">
+                <span id="currentDate">Monday, January 1, 2025</span>
+                <span id="currentTime">12:00 PM</span>
+            </div>
+        </div>
+        
+        <!-- Weather Ticker -->
+        <div class="weather-ticker-container">
+            <div class="weather-ticker" id="weatherTicker">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <header class="main-header">
+        <div class="logo">
+            <span>ERIBS Blog</span>
+            <p>Most Widely Read Newspaper</p>
+        </div>
+        
+        <div class="header-center">
+            <div class="header-tagline">Trusted News. Global Perspective.</div>
+            <div class="header-subtitle">Bringing you the latest breaking news, in-depth analysis, and comprehensive coverage from around the world</div>
+        </div>
+        
+        <div class="actions">
+            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            <button class="video-btn"><i class="fas fa-video"></i> Videos</button>
+            <button class="subscribe-btn-header"><i class="fas fa-bell"></i> Subscribe</button>
+        </div>
+        
+        <!-- Hamburger Menu Button -->
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-bar" id="navBar">
+      <!-- Mobile Menu Close Button -->
+      <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="/html/new-news.html"><i class="fas fa-newspaper"></i> News</a>
+      <a href="/html/featured.html"><i class="fas fa-star"></i> Featured</a>
+      <a href="/html/politics.html"><i class="fas fa-landmark"></i> Politics</a>
+      <a href="/html/agriculture.html"><i class="fas fa-tractor"></i> Agriculture</a>
+      <a href="/html/business-page.html"><i class="fas fa-chart-line"></i> Business</a>
+      <a href="/html/sport.html"><i class="fas fa-running"></i> Sports</a>
+      <a href="/html/healthwise.html"><i class="fas fa-heartbeat"></i> HealthWise</a>
+      <a class="active" href="/html/editorial.html"><i class="fas fa-edit"></i> Editorial</a>
+      <a href="/html/video.html"><i class="fas fa-video"></i> Videos</a>
+    </nav>
+
+    <!-- Editorial Hero Section -->
+    <section class="editorial-hero">
+        <div class="editorial-hero-content">
+            <h1 class="editorial-serif reveal-item reveal-blur">Where Perspectives Converge</h1>
+            <p class="reveal-item reveal-delay-1 reveal-blur">Thought-provoking analysis, bold opinions, and intellectual discourse that shapes public conversation</p>
+            
+            <div class="editorial-stats reveal-stagger">
+                <div class="editorial-stat reveal-item reveal-scale">
+                    <span class="editorial-number" id="editorialPieces">850+</span>
+                    <span class="editorial-label">Editorial Pieces</span>
+                </div>
+                <div class="editorial-stat reveal-item reveal-scale reveal-delay-1">
+                    <span class="editorial-number" id="contributingWriters">120+</span>
+                    <span class="editorial-label">Contributing Writers</span>
+                </div>
+                <div class="editorial-stat reveal-item reveal-scale reveal-delay-2">
+                    <span class="editorial-number" id="yearsPublishing">15</span>
+                    <span class="editorial-label">Years Publishing</span>
+                </div>
+                <div class="editorial-stat reveal-item reveal-scale reveal-delay-3">
+                    <span class="editorial-number" id="awardsWon">42</span>
+                    <span class="editorial-label">Awards Won</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Editorial Section -->
+    <section class="featured-editorial">
+        <div class="section-header">
+            <h2 class="section-title editorial-serif reveal-item reveal-left">Featured Editorials</h2>
+            <p class="section-subtitle reveal-item reveal-delay-1 reveal-left">In-depth analysis and thought leadership from our esteemed contributors</p>
+        </div>
+        
+        <div class="featured-grid reveal-stagger">
+            <div class="featured-card featured-main reveal-item reveal-scale">
+                <div class="featured-image">
+                    <div class="editorial-badge">Editor's Pick</div>
+                </div>
+                <div class="featured-content">
+                    <div class="editorial-category">Politics & Governance</div>
+                    <h3 class="editorial-title editorial-serif">The Future of Democracy in the Digital Age: Navigating Truth in an Era of Misinformation</h3>
+                    <p class="editorial-excerpt">As digital platforms reshape public discourse, we examine the challenges facing modern democracies and propose frameworks for preserving informed civic engagement in an increasingly polarized landscape.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Dr. Evelyn Reed</span>
+                        </div>
+                        <span>May 18, 2025 • 12 min read</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="featured-card reveal-item reveal-scale">
+                <div class="featured-image">
+                    <div class="editorial-badge">Trending</div>
+                </div>
+                <div class="featured-content">
+                    <div class="editorial-category">Technology & Society</div>
+                    <h3 class="editorial-title editorial-serif">AI Ethics: The Uncharted Territory of Artificial Consciousness and Moral Responsibility</h3>
+                    <p class="editorial-excerpt">Exploring the philosophical and ethical implications of advanced AI systems and the urgent need for global governance frameworks.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Marcus Thorne</span>
+                        </div>
+                        <span>May 15, 2025 • 8 min read</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="featured-card reveal-item reveal-scale">
+                <div class="featured-image">
+                    <div class="editorial-badge">New</div>
+                </div>
+                <div class="featured-content">
+                    <div class="editorial-category">Economics</div>
+                    <h3 class="editorial-title editorial-serif">The Post-Globalization Era: Rethinking Economic Interdependence in a Fragmented World</h3>
+                    <p class="editorial-excerpt">How shifting geopolitical dynamics are reshaping global trade, supply chains, and economic cooperation for the coming decade.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Isabella Chen</span>
+                        </div>
+                        <span>May 12, 2025 • 10 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-card reveal-item reveal-scale">
+                <div class="featured-image">
+                    <div class="editorial-badge">New</div>
+                </div>
+                <div class="featured-content">
+                    <div class="editorial-category">Economics</div>
+                    <h3 class="editorial-title editorial-serif">The Post-Globalization Era: Rethinking Economic Interdependence in a Fragmented World</h3>
+                    <p class="editorial-excerpt">How shifting geopolitical dynamics are reshaping global trade, supply chains, and economic cooperation for the coming decade.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Isabella Chen</span>
+                        </div>
+                        <span>May 12, 2025 • 10 min read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opinion Spectrum Section -->
+    <section class="opinion-spectrum">
+        <div class="spectrum-container">
+            <div class="spectrum-header">
+                <h2 class="spectrum-title editorial-serif reveal-item reveal-right">The Opinion Spectrum</h2>
+                <p class="section-subtitle reveal-item reveal-delay-1 reveal-right">Diverse perspectives on today's most pressing issues</p>
+            </div>
+            
+            <div class="spectrum-visual reveal-item reveal-delay-2 reveal-blur">
+                <div class="spectrum-segment spectrum-left">Progressive</div>
+                <div class="spectrum-segment spectrum-center-left">Liberal</div>
+                <div class="spectrum-segment spectrum-center">Centrist</div>
+                <div class="spectrum-segment spectrum-center-right">Conservative</div>
+                <div class="spectrum-segment spectrum-right">Traditionalist</div>
+            </div>
+            
+            <div class="spectrum-content reveal-stagger">
+                <div class="spectrum-opinion reveal-item reveal-left">
+                    <div class="opinion-stance">Progressive View</div>
+                    <h3 class="opinion-title editorial-serif">Universal Basic Income: An Essential Step Toward Economic Justice</h3>
+                    <p class="opinion-excerpt">As automation transforms our workforce, UBI represents not just economic policy but a moral imperative for creating a more equitable society.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Alex Rivera</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="spectrum-opinion reveal-item reveal-left">
+                    <div class="opinion-stance">Centrist Perspective</div>
+                    <h3 class="opinion-title editorial-serif">Finding Common Ground: The Case for Pragmatic Policy Solutions</h3>
+                    <p class="opinion-excerpt">In an era of polarization, the most effective solutions often lie in the nuanced middle ground that considers multiple stakeholder interests.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Sarah Jenkins</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="spectrum-opinion reveal-item reveal-left">
+                    <div class="opinion-stance">Conservative Analysis</div>
+                    <h3 class="opinion-title editorial-serif">Preserving Foundational Values in a Rapidly Changing World</h3>
+                    <p class="opinion-excerpt">While embracing necessary progress, we must safeguard the time-tested principles that have enabled societal stability and individual flourishing.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Robert Fitzgerald</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spectrum-opinion reveal-item reveal-left">
+                    <div class="opinion-stance">Conservative Analysis</div>
+                    <h3 class="opinion-title editorial-serif">Preserving Foundational Values in a Rapidly Changing World</h3>
+                    <p class="opinion-excerpt">While embracing necessary progress, we must safeguard the time-tested principles that have enabled societal stability and individual flourishing.</p>
+                    <div class="editorial-meta">
+                        <div class="editorial-author">
+                            <div class="author-avatar"></div>
+                            <span>Robert Fitzgerald</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Board Section -->
+    <section class="editorial-board">
+        <div class="section-header">
+            <h2 class="section-title editorial-serif reveal-item reveal-left">Our Editorial Board</h2>
+            <p class="section-subtitle reveal-item reveal-delay-1 reveal-left">Distinguished thought leaders and subject matter experts</p>
+        </div>
+        
+        <div class="board-grid reveal-stagger">
+            <div class="board-member reveal-item reveal-scale">
+                <div class="member-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 class="member-name editorial-serif">Dr. Evelyn Reed</h3>
+                <div class="member-role">Editor-in-Chief</div>
+                <p class="member-bio">Former professor of Political Science with 20+ years of editorial experience and multiple journalism awards.</p>
+                <div class="member-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="board-member reveal-item reveal-scale">
+                <div class="member-avatar">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="member-name editorial-serif">Isabella Chen</h3>
+                <div class="member-role">Economics Editor</div>
+                <p class="member-bio">Former World Bank economist and author of three books on global economic trends and development.</p>
+                <div class="member-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="board-member reveal-item reveal-scale">
+                <div class="member-avatar">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3 class="member-name editorial-serif">Dr. Marcus Thorne</h3>
+                <div class="member-role">Technology Editor</div>
+                <p class="member-bio">AI ethics researcher and technology policy advisor with background in computer science and philosophy.</p>
+                <div class="member-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Timeline -->
+    <section class="editorial-timeline">
+        <div class="section-header">
+            <h2 class="section-title editorial-serif reveal-item reveal-right">Editorial Impact Timeline</h2>
+            <p class="section-subtitle reveal-item reveal-delay-1 reveal-right">Key moments where our editorials influenced public discourse and policy</p>
+        </div>
+        
+        <div class="timeline-container">
+            <div class="timeline reveal-stagger">
+                <div class="timeline-item reveal-item reveal-left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">March 2025</div>
+                        <h3 class="timeline-title editorial-serif">Climate Policy Framework Adopted</h3>
+                        <p class="timeline-description">Our comprehensive analysis of carbon pricing mechanisms informed national climate legislation.</p>
+                    </div>
+                    <div class="timeline-marker">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal-item reveal-right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">January 2025</div>
+                        <h3 class="timeline-title editorial-serif">Digital Rights Legislation</h3>
+                        <p class="timeline-description">Editorial series on data privacy contributed to landmark digital protection laws.</p>
+                    </div>
+                    <div class="timeline-marker">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal-item reveal-left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">October 2024</div>
+                        <h3 class="timeline-title editorial-serif">Education Reform Initiative</h3>
+                        <p class="timeline-description">Our proposals for modernizing curriculum were incorporated into national education policy.</p>
+                    </div>
+                    <div class="timeline-marker">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal-item reveal-right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">June 2024</div>
+                        <h3 class="timeline-title editorial-serif">Healthcare Access Expansion</h3>
+                        <p class="timeline-description">Analysis of rural healthcare disparities led to funding for community health centers.</p>
+                    </div>
+                    <div class="timeline-marker">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Write for Us CTA -->
+    <section class="write-for-us">
+        <div class="write-container">
+            <h2 class="write-title editorial-serif reveal-item reveal-blur">Share Your Perspective</h2>
+            <p class="write-description reveal-item reveal-delay-1 reveal-blur">Join our community of thought leaders and contribute your unique insights to important public conversations. We welcome diverse viewpoints and rigorous analysis.</p>
+            <button class="write-btn reveal-item reveal-delay-2 reveal-scale">
+                <i class="fas fa-pen-fancy"></i>
+                Submit an Editorial
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Editorial Sections</h3>
+                <ul>
+                    <li>Politics & Governance</li>
+                    <li>Economics & Business</li>
+                    <li>Technology & Innovation</li>
+                    <li>Society & Culture</li>
+                    <li>International Affairs</li>
+                    <li>Environment & Climate</li>
+                    <li>Education & Research</li>
+                    <li>Health & Science</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contributor Resources</h3>
+                <ul>
+                    <li>Submission Guidelines</li>
+                    <li>Editorial Calendar</li>
+                    <li>Style Guide</li>
+                    <li>Author Resources</li>
+                    <li>Pitch an Idea</li>
+                    <li>Review Process</li>
+                    <li>Writer Workshops</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact</li>
+                    <li>Careers</li>
+                    <li>Advertise</li>
+                    <li>Press</li>
+                    <li>Ethics</li>
+                    <li>Standards</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Feedback</li>
+                    <li>Accessibility</li>
+                    <li>Terms of Service</li>
+                    <li>Privacy Policy</li>
+                    <li>Cookie Policy</li>
+                </ul>
+            </div>
+            <div class="footer-column search-subscribe">
+                <h3>Stay Informed</h3>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search editorials..." />
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="subscribe-btn"><i class="fas fa-bell"></i> Subscribe to Editorials</button>
+                <div class="footer-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ERIBS Blog Editorial. All rights reserved. Fostering informed discourse and intellectual exchange.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Scroll reveal functionality
+        function initializeScrollReveal() {
+            const revealItems = document.querySelectorAll('.reveal-item');
+            
+            // Create an Intersection Observer to detect when elements enter the viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, {
+                threshold: 0.1, // Trigger when 10% of the element is visible
+                rootMargin: '0px 0px -50px 0px' // Adjust trigger point slightly upward
+            });
+            
+            // Observe each reveal item
+            revealItems.forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        // Weather data for major cities
+        const weatherData = [
+            { city: "Lagos", temp: "85°F", condition: "Sunny", icon: "fa-sun" },
+            { city: "Johannesburg", temp: "68°F", condition: "Partly Cloudy", icon: "fa-cloud-sun" },
+            { city: "Nairobi", temp: "72°F", condition: "Cloudy", icon: "fa-cloud" },
+            { city: "Cairo", temp: "90°F", condition: "Sunny", icon: "fa-sun" },
+            { city: "Accra", temp: "82°F", condition: "Rainy", icon: "fa-cloud-rain" },
+        ];
+
+        // Update weather ticker
+        function updateWeatherTicker() {
+            const weatherTicker = document.getElementById("weatherTicker");
+            if (!weatherTicker) return;
+
+            // Clear existing content
+            weatherTicker.innerHTML = "";
+
+            // Add weather items to ticker
+            weatherData.forEach((weather) => {
+                const weatherItem = document.createElement("div");
+                weatherItem.className = "weather-ticker-item";
+                weatherItem.innerHTML = `
+                    <i class="fas ${weather.icon}"></i>
+                    <span>${weather.city}: ${weather.temp} | ${weather.condition}</span>
+                `;
+                weatherTicker.appendChild(weatherItem);
+            });
+
+            // Duplicate content for seamless loop
+            weatherTicker.innerHTML += weatherTicker.innerHTML;
+        }
+
+        // Opinion Spectrum Interaction
+        function initializeOpinionSpectrum() {
+            const spectrumSegments = document.querySelectorAll('.spectrum-segment');
+            
+            spectrumSegments.forEach(segment => {
+                segment.addEventListener('click', function() {
+                    // Remove active class from all segments
+                    spectrumSegments.forEach(seg => seg.classList.remove('active'));
+                    
+                    // Add active class to clicked segment
+                    this.classList.add('active');
+                    
+                    // In a real implementation, this would filter content
+                    // based on the selected political perspective
+                    const stance = this.textContent.trim();
+                    console.log(`Filtering content for: ${stance}`);
+                });
+            });
+        }
+
+        // Animated counter for editorial stats
+        function animateEditorialStats() {
+            const counters = document.querySelectorAll('.editorial-number');
+            const speed = 200; // The lower the slower
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target') || 
+                    parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+                const count = +counter.textContent.replace(/[^0-9]/g, '');
+                const inc = target / speed;
+                
+                if (count < target) {
+                    counter.textContent = Math.ceil(count + inc).toLocaleString() + '+';
+                    setTimeout(() => animateEditorialStats(), 1);
+                } else {
+                    counter.textContent = target.toLocaleString() + '+';
+                }
+            });
+        }
+
+        // Hamburger Menu Functionality
+        function initializeHamburgerMenu() {
+            const hamburger = document.getElementById("hamburger");
+            const navBar = document.getElementById("navBar");
+            const navOverlay = document.getElementById("navOverlay");
+            const mobileMenuClose = document.getElementById("mobileMenuClose");
+
+            function toggleMenu() {
+                hamburger.classList.toggle("active");
+                navBar.classList.toggle("active");
+                navOverlay.classList.toggle("active");
+                document.body.style.overflow = navBar.classList.contains("active")
+                    ? "hidden"
+                    : "";
+            }
+
+            hamburger.addEventListener("click", toggleMenu);
+            navOverlay.addEventListener("click", toggleMenu);
+            mobileMenuClose.addEventListener("click", toggleMenu);
+
+            // Close menu when clicking on a nav link
+            const navLinks = document.querySelectorAll(".nav-bar a");
+            navLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    if (window.innerWidth <= 768) {
+                        toggleMenu();
+                    }
+                });
+            });
+        }
+
+        // Back to Top Button
+        function initializeBackToTop() {
+            const backToTopButton = document.getElementById("backToTop");
+            
+            window.addEventListener("scroll", () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add("show");
+                } else {
+                    backToTopButton.classList.remove("show");
+                }
+            });
+
+            backToTopButton.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener("DOMContentLoaded", function () {
+            // Initialize scroll reveal
+            initializeScrollReveal();
+
+            // Initialize weather ticker
+            updateWeatherTicker();
+
+            // Initialize opinion spectrum
+            initializeOpinionSpectrum();
+
+            // Initialize hamburger menu
+            initializeHamburgerMenu();
+
+            // Initialize back to top button
+            initializeBackToTop();
+
+            // Initialize date and time
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+
+            // Animate editorial stats after a short delay
+            setTimeout(animateEditorialStats, 1000);
+        });
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+            const dateString = now.toLocaleDateString("en-US", options);
+            document.getElementById("currentDate").textContent = dateString;
+
+            const timeString = now.toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true,
+            });
+            document.getElementById("currentTime").textContent = timeString;
+        }
+    </script>
+</body>
+</html>

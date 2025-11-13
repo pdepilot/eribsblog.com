@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos | ERIBS Blog - Revolutionary Visual Storytelling</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f0f23;
+            --secondary: #ff2a6d;
+            --accent: #05d9e8;
+            --light: #0c0c1d;
+            --dark: #010113;
+            --gray: #8a8a9a;
+            --light-gray: #1a1a2e;
+            --neon-pink: #ff2a6d;
+            --neon-blue: #05d9e8;
+            --neon-purple: #9d4edd;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(5, 217, 232, 0.1);
+            --shadow-hover: 0 20px 50px rgba(255, 42, 109, 0.2);
+            --gradient-primary: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            --gradient-secondary: linear-gradient(135deg, #ff2a6d 0%, #9d4edd 100%);
+            --gradient-accent: linear-gradient(135deg, #05d9e8 0%, #00ffea 100%);
+            --gradient-neon: linear-gradient(135deg, #ff2a6d 0%, #05d9e8 50%, #9d4edd 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: #ffffff;
+            background-color: var(--dark);
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at center, #0c0c1d 0%, #010113 100%);
+        }
+
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Header - Reusing from main site */
+        .top-bar {
+            background: var(--primary);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 40px;
+            border-bottom: 1px solid var(--neon-blue);
+        }
+
+        .top-bar-left {
+            background: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 5px solid rgba(5, 217, 232, 0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .date-time {
+            display: flex;
+            gap: 15px;
+        }
+
+        .weather-ticker-container {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .weather-ticker {
+            display: flex;
+            gap: 40px;
+            animation: ticker-scroll 50s linear infinite;
+            padding: 0 20px;
+            white-space: nowrap;
+        }
+
+        .social-icons {
+            background: rgba(243, 8, 8, 0);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 5px solid rgba(255, 42, 109, 0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            font-weight: 600;
+            display: flex;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--neon-pink);
+            transform: translateY(-2px);
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #1a1a2e;
+            position: sticky;
+            top: 0;
+            background: var(--primary);
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(5, 217, 232, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 1001;
+        }
+
+        .logo span {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(5, 217, 232, 0.7);
+        }
+
+        .logo p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .header-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .header-tagline {
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--gray);
+            max-width: 500px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-btn,
+        .video-btn,
+        .subscribe-btn-header {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .search-btn:hover,
+        .video-btn:hover,
+        .subscribe-btn-header:hover {
+            background: var(--gradient-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(5, 217, 232, 0.4);
+        }
+
+        .subscribe-btn-header {
+            background: var(--gradient-neon);
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Navigation */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1002;
+            position: relative;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--neon-blue);
+            border-radius: 3px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        .nav-bar {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background-color: var(--light-gray);
+            border-top: 1px solid #1a1a2e;
+            border-bottom: 1px solid #1a1a2e;
+            padding: 10px 5px;
+            position: sticky;
+            top: 115px;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-bar a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-bar a.active {
+            font-size: 1.2rem;
+            padding: 10px 14px;
+            background: var(--gradient-secondary);
+            color: white;
+            border-left: 4px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
+        }
+
+        .nav-bar a:hover {
+            background: var(--gradient-secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 42, 109, 0.3);
+        }
+
+        .mobile-menu-close {
+            display: none;
+        }
+
+        /* Video Hero Section */
+        .video-hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 80px 20px;
+            border-bottom: 1px solid var(--neon-blue);
+        }
+
+        .video-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><path fill="%2305d9e8" d="M100,100 C200,50 300,150 400,200 C500,250 600,200 700,150 C800,100 900,50 900,150 C900,250 800,350 700,450 C600,550 500,650 400,750 C300,850 200,900 100,850 C0,800 0,650 100,550 C200,450 300,350 400,250 C500,150 600,100 500,200 C400,300 300,400 200,500 C100,600 0,700 100,800 C200,900 300,950 400,900 C500,850 600,750 700,650 C800,550 900,450 900,350 C900,250 800,150 700,100 C600,50 500,0 400,50 C300,100 200,150 100,100 Z"/></svg>') no-repeat center center;
+            background-size: cover;
+        }
+
+        .video-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .video-hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            text-shadow: 0 0 20px rgba(5, 217, 232, 0.7);
+            background: linear-gradient(45deg, #ffffff, var(--neon-blue), var(--neon-pink), #ffffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        .video-hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .video-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .video-stat {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 180px;
+            transition: var(--transition);
+            border: 1px solid rgba(5, 217, 232, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .video-stat:hover::before {
+            left: 100%;
+        }
+
+        .video-stat:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(5, 217, 232, 0.2);
+        }
+
+        .video-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(5, 217, 232, 0.5);
+        }
+
+        .video-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        /* Featured Video Section */
+        .featured-video {
+            padding: 100px 20px;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 15px rgba(5, 217, 232, 0.5);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--gradient-neon);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 42, 109, 0.5);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .featured-player {
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            border: 2px solid var(--neon-blue);
+        }
+
+        .video-placeholder {
+            height: 500px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="%2305d9e8" d="M50,15 C60,5 80,10 85,25 C90,40 75,55 60,65 C45,75 30,85 15,80 C0,75 5,60 15,50 C25,40 40,25 50,15 Z"/></svg>') repeat;
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-neon);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 30px rgba(255, 42, 109, 0.5);
+            z-index: 2;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(5, 217, 232, 0.7);
+        }
+
+        .video-info {
+            padding: 30px;
+            background: var(--primary);
+        }
+
+        .video-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .video-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .video-action {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--gray);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .video-action:hover {
+            background: var(--gradient-secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Video Grid Section */
+        .video-grid-section {
+            padding: 100px 20px;
+            background: var(--primary);
+        }
+
+        .video-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .video-category {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(5, 217, 232, 0.2);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray);
+        }
+
+        .video-category.active {
+            background: var(--gradient-secondary);
+            color: white;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.3);
+        }
+
+        .video-category:hover:not(.active) {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--neon-blue);
+        }
+
+        .video-thumbnail {
+            height: 200px;
+            width: 100%;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumbnail::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-neon);
+            opacity: 0.3;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        .video-card-content {
+            padding: 20px;
+        }
+
+        .video-card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+            line-height: 1.4;
+        }
+
+        .video-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .video-card-views {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Live Stream Section */
+        .live-stream {
+            padding: 100px 20px;
+            background: var(--light);
+        }
+
+        .live-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--primary);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-pink);
+            position: relative;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 42, 109, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 42, 109, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 42, 109, 0);
+            }
+        }
+
+        .live-placeholder {
+            height: 400px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .live-info {
+            padding: 30px;
+        }
+
+        .live-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .live-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .live-schedule {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .schedule-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            border: 1px solid rgba(5, 217, 232, 0.2);
+        }
+
+        .schedule-time {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .schedule-title {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .schedule-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Video Playlists */
+        .video-playlists {
+            padding: 100px 20px;
+            background: var(--primary);
+        }
+
+        .playlists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .playlist-card {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .playlist-header {
+            padding: 25px;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .playlist-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path fill="white" d="M0,0 L100,0 L100,100 L0,100 Z M20,20 L80,20 L80,80 L20,80 Z"/></svg>');
+        }
+
+        .playlist-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .playlist-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .playlist-count {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .playlist-content {
+            padding: 20px;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .playlist-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-thumbnail {
+            width: 60px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .item-title {
+            color: white;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .playlist-actions {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .playlist-btn {
+            background: var(--gradient-accent);
+            color: var(--dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .playlist-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(5, 217, 232, 0.4);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 60px 20px 20px;
+            border-top: 1px solid var(--neon-blue);
+        }
+
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 180px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--neon-blue);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--neon-blue);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column li {
+            margin: 12px 0;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray);
+        }
+
+        .footer-column li:hover {
+            color: var(--neon-pink);
+            transform: translateX(5px);
+        }
+
+        .search-subscribe {
+            max-width: 280px;
+        }
+
+        .search-bar {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(5, 217, 232, 0.2);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 12px 15px;
+            background: transparent;
+            color: #fff;
+        }
+
+        .search-bar button {
+            background: var(--gradient-secondary);
+            border: none;
+            padding: 12px 15px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background: var(--gradient-accent);
+        }
+
+        .subscribe-btn {
+            background: var(--gradient-neon);
+            color: var(--dark);
+            padding: 12px 20px;
+            width: 100%;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 42, 109, 0.4);
+        }
+
+        .footer-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 18px;
+            transition: var(--transition);
+            border: 1px solid rgba(5, 217, 232, 0.2);
+        }
+
+        .footer-icons a:hover {
+            background: var(--gradient-secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-pink);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-neon);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 42, 109, 0.4);
+        }
+
+        /* Animations */
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            .nav-bar {
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 85%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--primary);
+                padding: 80px 20px 20px;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+                transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                z-index: 1001;
+                overflow-y: auto;
+                border: none;
+                justify-content: flex-start;
+                gap: 0;
+                border-left: 1px solid var(--neon-blue);
+            }
+
+            .nav-bar.active {
+                right: 0;
+            }
+
+            .mobile-menu-close {
+                display: flex;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                background: var(--gradient-secondary);
+                color: white;
+                border: none;
+                border-radius: 50%;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                cursor: pointer;
+                transition: var(--transition);
+                z-index: 1003;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .mobile-menu-close:hover {
+                background: var(--gradient-accent);
+                transform: scale(1.1);
+            }
+
+            .nav-bar a {
+                display: block;
+                padding: 18px 15px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                margin: 0;
+                border-radius: 0;
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: var(--gray);
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .nav-bar a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-bar a.active {
+                color: white;
+                background-color: var(--gradient-secondary);
+                border-left: 4px solid var(--neon-blue);
+            }
+
+            .nav-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            /* Video Page Mobile Adjustments */
+            .video-hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .video-hero p {
+                font-size: 1.2rem;
+            }
+
+            .video-stats {
+                gap: 20px;
+            }
+
+            .video-stat {
+                min-width: 140px;
+                padding: 20px;
+            }
+
+            .video-number {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .video-placeholder {
+                height: 300px;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .live-schedule {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .playlists-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-hero {
+                padding: 60px 15px;
+                min-height: 80vh;
+            }
+
+            .video-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .video-stat {
+                min-width: 120px;
+                padding: 15px;
+            }
+
+            .video-number {
+                font-size: 1.8rem;
+            }
+
+            .video-categories {
+                gap: 10px;
+            }
+
+            .video-category {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header section -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="date-time">
+                <span id="currentDate">Monday, January 1, 2025</span>
+                <span id="currentTime">12:00 PM</span>
+            </div>
+        </div>
+        
+        <!-- Weather Ticker -->
+        <div class="weather-ticker-container">
+            <div class="weather-ticker" id="weatherTicker">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <header class="main-header">
+        <div class="logo">
+            <span>ERIBS Blog</span>
+            <p>Most Widely Read Newspaper</p>
+        </div>
+        
+        <div class="header-center">
+            <div class="header-tagline">Trusted News. Global Perspective.</div>
+            <div class="header-subtitle">Bringing you the latest breaking news, in-depth analysis, and comprehensive coverage from around the world</div>
+        </div>
+        
+        <div class="actions">
+            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            <button class="video-btn"><i class="fas fa-video"></i> Videos</button>
+            <button class="subscribe-btn-header"><i class="fas fa-bell"></i> Subscribe</button>
+        </div>
+        
+        <!-- Hamburger Menu Button -->
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-bar" id="navBar">
+      <!-- Mobile Menu Close Button -->
+      <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="/html/new-news.html"><i class="fas fa-newspaper"></i> News</a>
+      <a href="/html/featured.html"><i class="fas fa-star"></i> Featured</a>
+      <a href="/html/politics.html"><i class="fas fa-landmark"></i> Politics</a>
+      <a href="/html/agriculture.html"><i class="fas fa-tractor"></i> Agriculture</a>
+      <a href="/html/business-page.html"><i class="fas fa-chart-line"></i> Business</a>
+      <a href="/html/sports.html"><i class="fas fa-running"></i> Sports</a>
+      <a href="/html/healthwise.html"><i class="fas fa-heartbeat"></i> HealthWise</a>
+      <a href="/html/editorial.html"><i class="fas fa-edit"></i> Editorial</a>
+      <a class="active" href="/html/videos.html"><i class="fas fa-video"></i> Videos</a>
+    </nav>
+
+    <!-- Video Hero Section -->
+    <section class="video-hero">
+        <div class="video-hero-content">
+            <h1 class="cyber-font">IMMERSIVE VISUAL STORYTELLING</h1>
+            <p>Experience news like never before with cutting-edge video journalism and revolutionary visual narratives</p>
+            
+            <div class="video-stats">
+                <div class="video-stat">
+                    <span class="video-number" id="videoCount">2.5K+</span>
+                    <span class="video-label">Videos</span>
+                </div>
+                <div class="video-stat">
+                    <span class="video-number" id="viewCount">15M+</span>
+                    <span class="video-label">Views</span>
+                </div>
+                <div class="video-stat">
+                    <span class="video-number" id="subscriberCount">250K+</span>
+                    <span class="video-label">Subscribers</span>
+                </div>
+                <div class="video-stat">
+                    <span class="video-number" id="liveStreams">120+</span>
+                    <span class="video-label">Live Streams</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Video Section -->
+    <section class="featured-video">
+        <div class="section-header">
+            <h2 class="section-title cyber-font">FEATURED VIDEO</h2>
+            <p class="section-subtitle">Groundbreaking visual journalism that redefines storytelling</p>
+        </div>
+        
+        <div class="featured-player">
+            <div class="video-placeholder">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            <div class="video-info">
+                <h3 class="video-title cyber-font">THE FUTURE OF CITIES: How AI is Transforming Urban Living</h3>
+                <p class="video-description">An immersive exploration of smart city technologies, from autonomous transportation to AI-powered infrastructure management. Featuring exclusive interviews with urban planners and technology innovators.</p>
+                <div class="video-meta">
+                    <div class="video-actions">
+                        <button class="video-action"><i class="fas fa-thumbs-up"></i> 2.4K</button>
+                        <button class="video-action"><i class="fas fa-share"></i> Share</button>
+                        <button class="video-action"><i class="fas fa-save"></i> Save</button>
+                    </div>
+                    <span>Published: May 18, 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Grid Section -->
+    <section class="video-grid-section">
+        <div class="section-header">
+            <h2 class="section-title cyber-font">VIDEO COLLECTION</h2>
+            <p class="section-subtitle">Browse our extensive library of visual content across multiple categories</p>
+        </div>
+        
+        <div class="video-categories">
+            <div class="video-category active">All Videos</div>
+            <div class="video-category">News Reports</div>
+            <div class="video-category">Documentaries</div>
+            <div class="video-category">Interviews</div>
+            <div class="video-category">Analysis</div>
+            <div class="video-category">360° Experiences</div>
+        </div>
+        
+        <div class="videos-grid">
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="video-duration">12:45</div>
+                </div>
+                <div class="video-card-content">
+                    <h4 class="video-card-title">Revolution in Renewable Energy: Solar Breakthrough 2025</h4>
+                    <div class="video-card-meta">
+                        <span>May 15, 2025</span>
+                        <div class="video-card-views">
+                            <i class="fas fa-eye"></i>
+                            <span>145K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="video-duration">08:22</div>
+                </div>
+                <div class="video-card-content">
+                    <h4 class="video-card-title">Inside Africa's Tech Revolution: Startup Ecosystems</h4>
+                    <div class="video-card-meta">
+                        <span>May 12, 2025</span>
+                        <div class="video-card-views">
+                            <i class="fas fa-eye"></i>
+                            <span>98K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="video-duration">15:30</div>
+                </div>
+                <div class="video-card-content">
+                    <h4 class="video-card-title">The Quantum Computing Race: Who's Leading the Future?</h4>
+                    <div class="video-card-meta">
+                        <span>May 10, 2025</span>
+                        <div class="video-card-views">
+                            <i class="fas fa-eye"></i>
+                            <span>210K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="video-duration">06:45</div>
+                </div>
+                <div class="video-card-content">
+                    <h4 class="video-card-title">Climate Crisis Solutions: Innovations Saving Our Planet</h4>
+                    <div class="video-card-meta">
+                        <span>May 8, 2025</span>
+                        <div class="video-card-views">
+                            <i class="fas fa-eye"></i>
+                            <span>176K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="video-duration">10:15</div>
+                </div>
+                <div class="video-card-content">
+                    <h4 class="video-card-title">The Future of Work: Remote Revolution or Office Renaissance?</h4>
+                    <div class="video-card-meta">
+                        <span>May 5, 2025</span>
+                        <div class="video-card-views">
+                            <i class="fas fa-eye"></i>
+                            <span>132K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <div class="video-duration">14:20</div>
+                </div>
+                <div class="video-card-content">
+                    <h4 class="video-card-title">Space Exploration 2025: Missions to Mars and Beyond</h4>
+                    <div class="video-card-meta">
+                        <span>May 3, 2025</span>
+                        <div class="video-card-views">
+                            <i class="fas fa-eye"></i>
+                            <span>305K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stream Section -->
+    <section class="live-stream">
+        <div class="section-header">
+            <h2 class="section-title cyber-font">LIVE BROADCASTS</h2>
+            <p class="section-subtitle">Real-time coverage of breaking news and special events</p>
+        </div>
+        
+        <div class="live-container">
+            <div class="live-badge">
+                <i class="fas fa-circle"></i>
+                LIVE NOW
+            </div>
+            <div class="live-placeholder">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            <div class="live-info">
+                <h3 class="live-title cyber-font">Global Climate Summit 2025: Key Announcements</h3>
+                <p class="live-description">Live coverage from the International Climate Conference in Geneva, featuring world leaders and climate experts discussing new environmental policies and initiatives.</p>
+                
+                <div class="live-schedule">
+                    <div class="schedule-item">
+                        <div class="schedule-time">14:00 GMT</div>
+                        <div class="schedule-title">Opening Ceremony</div>
+                        <div class="schedule-desc">World leaders address the summit</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">16:30 GMT</div>
+                        <div class="schedule-title">Panel: Renewable Futures</div>
+                        <div class="schedule-desc">Experts discuss clean energy transition</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">19:00 GMT</div>
+                        <div class="schedule-title">Climate Accord Signing</div>
+                        <div class="schedule-desc">Historic agreement announcement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Playlists Section -->
+    <section class="video-playlists">
+        <div class="section-header">
+            <h2 class="section-title cyber-font">VIDEO PLAYLISTS</h2>
+            <p class="section-subtitle">Curated collections for deeper exploration</p>
+        </div>
+        
+        <div class="playlists-grid">
+            <div class="playlist-card">
+                <div class="playlist-header">
+                    <div class="playlist-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <h3 class="playlist-title cyber-font">AFRICA RISING</h3>
+                    <div class="playlist-count">12 videos</div>
+                </div>
+                <div class="playlist-content">
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">Nigeria's Tech Ecosystem Boom</div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">Kenya's Mobile Payment Revolution</div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">Rwanda's Smart City Transformation</div>
+                    </div>
+                </div>
+                <div class="playlist-actions">
+                    <button class="playlist-btn">
+                        <i class="fas fa-play"></i>
+                        Watch All
+                    </button>
+                </div>
+            </div>
+            
+            <div class="playlist-card">
+                <div class="playlist-header">
+                    <div class="playlist-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="playlist-title cyber-font">AI FRONTIERS</h3>
+                    <div class="playlist-count">8 videos</div>
+                </div>
+                <div class="playlist-content">
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">Generative AI: Creative Revolution</div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">AI in Healthcare: Saving Lives</div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">The Ethics of Artificial Intelligence</div>
+                    </div>
+                </div>
+                <div class="playlist-actions">
+                    <button class="playlist-btn">
+                        <i class="fas fa-play"></i>
+                        Watch All
+                    </button>
+                </div>
+            </div>
+            
+            <div class="playlist-card">
+                <div class="playlist-header">
+                    <div class="playlist-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="playlist-title cyber-font">SUSTAINABLE FUTURE</h3>
+                    <div class="playlist-count">10 videos</div>
+                </div>
+                <div class="playlist-content">
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">Circular Economy Models</div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">Urban Farming Innovations</div>
+                    </div>
+                    <div class="playlist-item">
+                        <div class="item-thumbnail"></div>
+                        <div class="item-title">Green Transportation Solutions</div>
+                    </div>
+                </div>
+                <div class="playlist-actions">
+                    <button class="playlist-btn">
+                        <i class="fas fa-play"></i>
+                        Watch All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Video Categories</h3>
+                <ul>
+                    <li>Breaking News</li>
+                    <li>Documentaries</li>
+                    <li>Interviews</li>
+                    <li>Analysis</li>
+                    <li>360° Experiences</li>
+                    <li>Live Streams</li>
+                    <li>Special Reports</li>
+                    <li>Explainer Videos</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Video Resources</h3>
+                <ul>
+                    <li>Video Archive</li>
+                    <li>Live Schedule</li>
+                    <li>Video Podcasts</li>
+                    <li>VR Experiences</li>
+                    <li>Mobile App</li>
+                    <li>Download Videos</li>
+                    <li>Content Partnerships</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact</li>
+                    <li>Careers</li>
+                    <li>Advertise</li>
+                    <li>Press</li>
+                    <li>Ethics</li>
+                    <li>Standards</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Feedback</li>
+                    <li>Accessibility</li>
+                    <li>Terms of Service</li>
+                    <li>Privacy Policy</li>
+                    <li>Cookie Policy</li>
+                </ul>
+            </div>
+            <div class="footer-column search-subscribe">
+                <h3>Stay Connected</h3>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search videos..." />
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="subscribe-btn"><i class="fas fa-bell"></i> Subscribe to Videos</button>
+                <div class="footer-icons">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ERIBS Blog Videos. All rights reserved. Revolutionizing visual storytelling and immersive journalism.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Weather data for major cities
+        const weatherData = [
+            { city: "Lagos", temp: "85°F", condition: "Sunny", icon: "fa-sun" },
+            { city: "Johannesburg", temp: "68°F", condition: "Partly Cloudy", icon: "fa-cloud-sun" },
+            { city: "Nairobi", temp: "72°F", condition: "Cloudy", icon: "fa-cloud" },
+            { city: "Cairo", temp: "90°F", condition: "Sunny", icon: "fa-sun" },
+            { city: "Accra", temp: "82°F", condition: "Rainy", icon: "fa-cloud-rain" },
+        ];
+
+        // Update weather ticker
+        function updateWeatherTicker() {
+            const weatherTicker = document.getElementById("weatherTicker");
+            if (!weatherTicker) return;
+
+            // Clear existing content
+            weatherTicker.innerHTML = "";
+
+            // Add weather items to ticker
+            weatherData.forEach((weather) => {
+                const weatherItem = document.createElement("div");
+                weatherItem.className = "weather-ticker-item";
+                weatherItem.innerHTML = `
+                    <i class="fas ${weather.icon}"></i>
+                    <span>${weather.city}: ${weather.temp} | ${weather.condition}</span>
+                `;
+                weatherTicker.appendChild(weatherItem);
+            });
+
+            // Duplicate content for seamless loop
+            weatherTicker.innerHTML += weatherTicker.innerHTML;
+        }
+
+        // Video Category Interaction
+        function initializeVideoCategories() {
+            const videoCategories = document.querySelectorAll('.video-category');
+            
+            videoCategories.forEach(category => {
+                category.addEventListener('click', function() {
+                    // Remove active class from all categories
+                    videoCategories.forEach(cat => cat.classList.remove('active'));
+                    
+                    // Add active class to clicked category
+                    this.classList.add('active');
+                    
+                    // In a real implementation, this would filter videos
+                    // based on the selected category
+                    const categoryName = this.textContent.trim();
+                    console.log(`Filtering videos for: ${categoryName}`);
+                });
+            });
+        }
+
+        // Play Button Interaction
+        function initializePlayButtons() {
+            const playButtons = document.querySelectorAll('.play-button');
+            
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // In a real implementation, this would play the video
+                    // For now, we'll just show an alert
+                    alert('Video playback would start here in the full implementation!');
+                    
+                    // Add visual feedback
+                    this.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+        }
+
+        // Animated counter for video stats
+        function animateVideoStats() {
+            const counters = document.querySelectorAll('.video-number');
+            const speed = 200; // The lower the slower
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target') || 
+                    parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+                const count = +counter.textContent.replace(/[^0-9]/g, '');
+                const inc = target / speed;
+                
+                if (count < target) {
+                    counter.textContent = Math.ceil(count + inc).toLocaleString() + '+';
+                    setTimeout(() => animateVideoStats(), 1);
+                } else {
+                    counter.textContent = target.toLocaleString() + '+';
+                }
+            });
+        }
+
+        // Hamburger Menu Functionality
+        function initializeHamburgerMenu() {
+            const hamburger = document.getElementById("hamburger");
+            const navBar = document.getElementById("navBar");
+            const navOverlay = document.getElementById("navOverlay");
+            const mobileMenuClose = document.getElementById("mobileMenuClose");
+
+            function toggleMenu() {
+                hamburger.classList.toggle("active");
+                navBar.classList.toggle("active");
+                navOverlay.classList.toggle("active");
+                document.body.style.overflow = navBar.classList.contains("active")
+                    ? "hidden"
+                    : "";
+            }
+
+            hamburger.addEventListener("click", toggleMenu);
+            navOverlay.addEventListener("click", toggleMenu);
+            mobileMenuClose.addEventListener("click", toggleMenu);
+
+            // Close menu when clicking on a nav link
+            const navLinks = document.querySelectorAll(".nav-bar a");
+            navLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    if (window.innerWidth <= 768) {
+                        toggleMenu();
+                    }
+                });
+            });
+        }
+
+        // Back to Top Button
+        function initializeBackToTop() {
+            const backToTopButton = document.getElementById("backToTop");
+            
+            window.addEventListener("scroll", () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add("show");
+                } else {
+                    backToTopButton.classList.remove("show");
+                }
+            });
+
+            backToTopButton.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener("DOMContentLoaded", function () {
+            // Initialize weather ticker
+            updateWeatherTicker();
+
+            // Initialize video categories
+            initializeVideoCategories();
+
+            // Initialize play buttons
+            initializePlayButtons();
+
+            // Initialize hamburger menu
+            initializeHamburgerMenu();
+
+            // Initialize back to top button
+            initializeBackToTop();
+
+            // Initialize date and time
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+
+            // Animate video stats after a short delay
+            setTimeout(animateVideoStats, 1000);
+        });
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            };
+            const dateString = now.toLocaleDateString("en-US", options);
+            document.getElementById("currentDate").textContent = dateString;
+
+            const timeString = now.toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true,
+            });
+            document.getElementById("currentTime").textContent = timeString;
+        }
+    </script>
+</body>
+</html>

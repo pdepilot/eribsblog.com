@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business | ERIBS Blog - African Business & Economy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/business-page.css">
+</head>
+
+<body>
+    <!-- Header section -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="date-time">
+                <span id="currentDate">Monday, January 1, 2025</span>
+                <span id="currentTime">12:00 PM</span>
+            </div>
+        </div>
+        
+        <!-- Weather Ticker -->
+        <div class="weather-ticker-container">
+            <div class="weather-ticker" id="weatherTicker">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <header class="main-header">
+        <div class="logo">
+            <span>ERIBS Blog</span>
+            <p>Most Widely Read Newspaper</p>
+        </div>
+        
+        <div class="header-center">
+            <div class="header-tagline">Trusted News. Global Perspective.</div>
+            <div class="header-subtitle">Bringing you the latest breaking news, in-depth analysis, and comprehensive coverage from around the world</div>
+        </div>
+        
+        <div class="actions">
+            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            <button class="video-btn"><i class="fas fa-video"></i> Videos</button>
+            <button class="subscribe-btn-header"><i class="fas fa-bell"></i> Subscribe</button>
+        </div>
+        
+        <!-- Hamburger Menu Button -->
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-bar" id="navBar">
+      <!-- Mobile Menu Close Button -->
+      <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="/html/new-news.html"><i class="fas fa-newspaper"></i> News</a>
+      <a href="/html/featured.html"><i class="fas fa-star"></i> Featured</a>
+      <a href="/html/politics.html"><i class="fas fa-landmark"></i> Politics</a>
+      <a href="/html/agriculture.html"><i class="fas fa-tractor"></i> Agriculture</a>
+      <a class="active" href="/html/business-page.html"><i class="fas fa-chart-line"></i> Business</a>
+      <a href="/html/sports.html"><i class="fas fa-running"></i> Sports</a>
+      <a href="/html/healthwise.html"><i class="fas fa-heartbeat"></i> HealthWise</a>
+      <a href="/html/editorial.html"><i class="fas fa-edit"></i> Editorial</a>
+      <a href="/html/videos.html"><i class="fas fa-video"></i> Videos</a>
+    </nav>
+
+    <!-- FIXED Market Ticker with REAL-TIME Data -->
+    <div class="market-ticker">
+        <div class="market-ticker-wrapper" id="marketTicker">
+            <!-- Dynamic content will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Business Hero Section -->
+    <section class="business-hero">
+        <!-- Particle Background -->
+        <div class="particles-container" id="particlesContainer"></div>
+        
+        <div class="business-hero-content">
+            <h1>African Business & Economy</h1>
+            <p>Your premier source for African market intelligence, economic trends, and business opportunities across the continent.</p>
+            
+            <div class="business-stats">
+                <div class="biz-stat-item">
+                    <div class="biz-stat-number">$3T</div>
+                    <div class="biz-stat-label">African Economy</div>
+                </div>
+                <div class="biz-stat-item">
+                    <div class="biz-stat-number">54</div>
+                    <div class="biz-stat-label">Markets Covered</div>
+                </div>
+                <div class="biz-stat-item">
+                    <div class="biz-stat-number">1.4B</div>
+                    <div class="biz-stat-label">Consumer Market</div>
+                </div>
+                <div class="biz-stat-item">
+                    <div class="biz-stat-number">5.1%</div>
+                    <div class="biz-stat-label">Avg. Growth Rate</div>
+                </div>
+            </div>
+            
+            <!-- Featured Business News -->
+            <div class="featured-business">
+                <div class="featured-biz-card">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="African Investment" class="featured-biz-image">
+                    <div class="featured-biz-content">
+                        <h3><a href="#">Record $89B Foreign Investment Flows Into Africa in 2024</a></h3>
+                        <p>Technology and renewable energy sectors attract the majority of foreign direct investment across the continent.</p>
+                        <div class="featured-biz-meta">
+                            <span><i class="far fa-clock"></i> 2 hours ago</span>
+                            <span><i class="far fa-eye"></i> 15.3K</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="featured-biz-card">
+                    <img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Fintech" class="featured-biz-image">
+                    <div class="featured-biz-content">
+                        <h3><a href="#">African Fintech Revolution: Mobile Money Transactions Hit $1T</a></h3>
+                        <p>Digital payment platforms are transforming financial inclusion and business operations across the continent.</p>
+                        <div class="featured-biz-meta">
+                            <span><i class="far fa-clock"></i> 5 hours ago</span>
+                            <span><i class="far fa-eye"></i> 22.7K</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="featured-biz-card">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Agriculture" class="featured-biz-image">
+                    <div class="featured-biz-content">
+                        <h3><a href="#">Agribusiness Boom: African Food Export Revenues Surge 28%</a></h3>
+                        <p>Modern farming techniques and export partnerships drive unprecedented growth in agricultural sector.</p>
+                        <div class="featured-biz-meta">
+                            <span><i class="far fa-clock"></i> 1 day ago</span>
+                            <span><i class="far fa-eye"></i> 18.9K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Dashboard -->
+    <section class="market-dashboard">
+        <div class="dashboard-header">
+            <h2 class="dashboard-title">African Markets Dashboard</h2>
+            <p class="dashboard-subtitle">Real-time tracking of key African stock exchanges, currencies, and commodities</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-line"></i> Stock Markets</h3>
+                <ul class="stock-list">
+                    <li class="stock-item">
+                        <span class="stock-name">NGX All-Share (Nigeria)</span>
+                        <span class="stock-price">52,190.23</span>
+                        <span class="stock-change change-up">+1.2%</span>
+                    </li>
+                    <li class="stock-item">
+                        <span class="stock-name">JSE All Share (S. Africa)</span>
+                        <span class="stock-price">73,451.67</span>
+                        <span class="stock-change change-up">+0.7%</span>
+                    </li>
+                    <li class="stock-item">
+                        <span class="stock-name">NSE 20 (Kenya)</span>
+                        <span class="stock-price">1,845.32</span>
+                        <span class="stock-change change-down">-0.4%</span>
+                    </li>
+                    <li class="stock-item">
+                        <span class="stock-name">EGX 30 (Egypt)</span>
+                        <span class="stock-price">17,892.45</span>
+                        <span class="stock-change change-up">+0.9%</span>
+                    </li>
+                    <li class="stock-item">
+                        <span class="stock-name">GSE Composite (Ghana)</span>
+                        <span class="stock-price">2,567.89</span>
+                        <span class="stock-change change-down">-0.2%</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3><i class="fas fa-money-bill-wave"></i> Currency Exchange</h3>
+                <div class="currency-grid">
+                    <div class="currency-item">
+                        <span class="currency-name">USD/NGN</span>
+                        <span class="currency-rate" id="usd-ngn">₦1,450.50</span>
+                    </div>
+                    <div class="currency-item">
+                        <span class="currency-name">USD/ZAR</span>
+                        <span class="currency-rate" id="usd-zar">R18.72</span>
+                    </div>
+                    <div class="currency-item">
+                        <span class="currency-name">USD/KES</span>
+                        <span class="currency-rate" id="usd-kes">KSh 153.20</span>
+                    </div>
+                    <div class="currency-item">
+                        <span class="currency-name">USD/GHS</span>
+                        <span class="currency-rate" id="usd-ghs">GH₵ 11.85</span>
+                    </div>
+                    <div class="currency-item">
+                        <span class="currency-name">USD/EGP</span>
+                        <span class="currency-rate" id="usd-egp">E£ 30.90</span>
+                    </div>
+                    <div class="currency-item">
+                        <span class="currency-name">EUR/NGN</span>
+                        <span class="currency-rate" id="eur-ngn">₦1,580.75</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3><i class="fas fa-gas-pump"></i> Commodities & Crypto</h3>
+                <ul class="stock-list">
+                    <li class="stock-item">
+                        <span class="stock-name">Bitcoin</span>
+                        <span class="stock-price" id="btc-price">$42,150.00</span>
+                        <span class="stock-change" id="btc-change">+2.1%</span>
+                    </li>
+                    <li class="stock-item">
+                        <span class="stock-name">Ethereum</span>
+                        <span class="stock-price" id="eth-price">$2,250.75</span>
+                        <span class="stock-change" id="eth-change">+1.8%</span>
+                    </li>
+                    <li class="stock-item">
+                        <span class="stock-name">Gold</span>
+                        <span class="stock-price">$1,980.30</span>
+                        <span class="stock-change change-up">+0.5%</span>
+                    </li>
+                    <li class="stock-item">
+                        <span class="stock-name">Brent Crude</span>
+                        <span class="stock-price">$78.45</span>
+                        <span class="stock-change change-down">-1.3%</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- African Business Spotlight -->
+    <section class="africa-business-spotlight">
+        <div class="spotlight-header">
+            <h2 class="spotlight-title">African Business Spotlight</h2>
+            <p class="spotlight-subtitle">Success stories, innovations, and emerging opportunities across the continent</p>
+        </div>
+        
+        <div class="spotlight-grid">
+            <div class="spotlight-card">
+                <img src="https://images.unsplash.com/photo-1551836026-d5cbc2f4ce6a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Renewable Energy" class="spotlight-image">
+                <div class="spotlight-content">
+                    <h3>Kenya's Green Energy Revolution</h3>
+                    <p>With over 90% of its electricity from renewable sources, Kenya is leading Africa's transition to sustainable energy and attracting global investment.</p>
+                    <div class="spotlight-meta">
+                        <span><i class="far fa-clock"></i> 3 days ago</span>
+                        <span><i class="far fa-eye"></i> 24.8K</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="spotlight-card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Tech Innovation" class="spotlight-image">
+                <div class="spotlight-content">
+                    <h3>Nigeria's Silicon Savannah</h3>
+                    <p>Lagos has emerged as Africa's leading tech hub, with startups raising over $2 billion in funding and creating thousands of jobs in the digital economy.</p>
+                    <div class="spotlight-meta">
+                        <span><i class="far fa-clock"></i> 1 week ago</span>
+                        <span><i class="far fa-eye"></i> 31.5K</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="spotlight-card">
+                <img src="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Manufacturing" class="spotlight-image">
+                <div class="spotlight-content">
+                    <h3>Ethiopia's Industrial Transformation</h3>
+                    <p>Strategic investments in manufacturing and infrastructure are positioning Ethiopia as East Africa's next industrial powerhouse.</p>
+                    <div class="spotlight-meta">
+                        <span><i class="far fa-clock"></i> 2 weeks ago</span>
+                        <span><i class="far fa-eye"></i> 19.2K</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Sectors -->
+    <section class="business-sectors">
+        <div class="sectors-header">
+            <h2 class="sectors-title">Key African Business Sectors</h2>
+            <p class="sectors-subtitle">Explore the diverse economic opportunities across the continent</p>
+        </div>
+        
+        <div class="sectors-grid">
+            <div class="sector-card">
+                <div class="sector-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Technology & Innovation</h3>
+                <p>Africa's tech ecosystem is booming with fintech, e-commerce, and digital solutions transforming industries.</p>
+            </div>
+            
+            <div class="sector-card">
+                <div class="sector-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Agriculture & Agribusiness</h3>
+                <p>With 60% of the world's uncultivated arable land, Africa offers immense opportunities in food production.</p>
+            </div>
+            
+            <div class="sector-card">
+                <div class="sector-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Renewable Energy</h3>
+                <p>Solar, wind, and hydro power projects are addressing energy deficits and creating sustainable growth.</p>
+            </div>
+            
+            <div class="sector-card">
+                <div class="sector-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <h3>Infrastructure</h3>
+                <p>Massive investments in roads, ports, and urban development are reshaping Africa's economic landscape.</p>
+            </div>
+            
+            <div class="sector-card">
+                <div class="sector-icon">
+                    <i class="fas fa-hand-holding-medical"></i>
+                </div>
+                <h3>Healthcare</h3>
+                <p>Growing middle class and increased health awareness are driving expansion in medical services and pharma.</p>
+            </div>
+            
+            <div class="sector-card">
+                <div class="sector-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Mining & Resources</h3>
+                <p>Africa's rich mineral reserves continue to attract global investment in extraction and processing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Business Categories</h3>
+                <ul>
+                    <li>Markets & Investing</li>
+                    <li>Economy & Policy</li>
+                    <li>Startups & Innovation</li>
+                    <li>Corporate News</li>
+                    <li>Personal Finance</li>
+                    <li>Technology</li>
+                    <li>Energy</li>
+                    <li>Agriculture</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>African Markets</h3>
+                <ul>
+                    <li>Nigeria (NGX)</li>
+                    <li>South Africa (JSE)</li>
+                    <li>Kenya (NSE)</li>
+                    <li>Egypt (EGX)</li>
+                    <li>Ghana (GSE)</li>
+                    <li>Morocco (MSE)</li>
+                    <li>Ivory Coast (BRVM)</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact</li>
+                    <li>Careers</li>
+                    <li>Advertise</li>
+                    <li>Press</li>
+                    <li>Ethics</li>
+                    <li>Standards</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Feedback</li>
+                    <li>Accessibility</li>
+                    <li>Terms of Service</li>
+                    <li>Privacy Policy</li>
+                    <li>Cookie Policy</li>
+                </ul>
+            </div>
+            <div class="footer-column search-subscribe">
+                <h3>Stay Updated</h3>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search business news..." />
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="subscribe-btn"><i class="fas fa-envelope"></i> Subscribe to Market Alerts</button>
+                <div class="footer-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ERIBS Blog Business. All rights reserved. Bringing you trusted business journalism from Nigeria, Africa and around the world.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="/javascript/business-page.js"></script>
+</body>
+</html>

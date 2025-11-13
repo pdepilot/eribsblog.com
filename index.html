@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERIBS Blog - Most Widely Read Newspaper</title>
+     <link rel="icon" href="./image/MY BRAND LOGO.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+    <!-- Header section -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="date-time">
+                <span id="currentDate">Monday, January 1, 2025</span>
+                <span id="currentTime">12:00 PM</span>
+            </div>
+        </div>
+
+        <!-- Weather Ticker -->
+        <div class="weather-ticker-container">
+            <div class="weather-ticker" id="weatherTicker">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <header class="main-header">
+        <div class="logo">
+            <span>ERIBS Blog</span>
+            <p>Most Widely Read Blog</p>
+        </div>
+
+        <div class="header-center">
+            <div class="header-tagline">Trusted News. Global Perspective.</div>
+            <div class="header-subtitle">
+                Bringing you the latest breaking news, in-depth analysis, and
+                comprehensive coverage from around the world
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i> Search
+            </button>
+            <button class="video-btn"><i class="fas fa-video"></i> Videos</button>
+            <button class="subscribe-btn-header">
+                <i class="fas fa-bell"></i> Subscribe
+            </button>
+        </div>
+
+        <!-- Revolutionized Hamburger Menu Button -->
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Navigation Menu - Close button removed -->
+    <nav class="nav-bar" id="navBar">
+        <!-- Mobile Menu Close Button - Hidden on Desktop, Visible on Mobile -->
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <a class="active" href="./index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./html/new-news.html"><i class="fas fa-newspaper"></i> News</a>
+        <a href="./html/featured.html"><i class="fas fa-star"></i> Featured</a>
+        <a href="./html/politics.html"
+            ><i class="fas fa-landmark"></i> Politics</a
+        >
+        <a href="./html/agriculture.html"
+            ><i class="fas fa-tractor"></i> Agriculture</a
+        >
+        <a href="./html/business-page.html"
+            ><i class="fas fa-chart-line"></i> Business</a
+        >
+        <a href="./html/sport.html"><i class="fas fa-running"></i> Sports</a>
+        <a href="./html/healthwise.html"
+            ><i class="fas fa-heartbeat"></i> HealthWise</a
+        >
+        <a href="./html/editorial.html"><i class="fas fa-edit"></i> Editorial</a>
+        <a href="./html/videos.html"><i class="fas fa-video"></i> Videos</a>
+    </nav>
+
+    <!-- Enhanced Hero section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-particles" id="heroParticles"></div>
+            <video autoplay muted loop class="hero-video-bg">
+                <source
+                    src="https://assets.codepen.io/1468070/network.mp4"
+                    type="video/mp4"
+                />
+            </video>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge"
+                    ><i class="fas fa-bolt"></i> BREAKING NEWS</span
+                >
+                <h1>Stay Informed with Trusted News</h1>
+                <p>
+                    Bringing you accurate, timely, and unbiased stories from around the
+                    globe. Your trusted source for breaking news, in-depth analysis, and
+                    diverse perspectives.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2.5M+</span>
+                        <span class="stat-label">Daily Readers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Coverage</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#latest-news" class="hero-btn"
+                        ><i class="fas fa-newspaper"></i> Read Latest News</a
+                    >
+                    <button class="hero-btn hero-btn-secondary">
+                        <i class="fas fa-play-circle"></i> Watch Live
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-image-container">
+                <div class="floating-cards">
+                    <div class="floating-card">
+                        <h4>Global Summit</h4>
+                        <p>World leaders discuss climate action</p>
+                    </div>
+                    <div class="floating-card">
+                        <h4>Tech Breakthrough</h4>
+                        <p>New AI model revolutionizes industry</p>
+                    </div>
+                    <div class="floating-card">
+                        <h4>Market Update</h4>
+                        <p>Stocks reach all-time high</p>
+                    </div>
+                </div>
+                <img
+                    src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="Breaking News"
+                    class="hero-image"
+                />
+            </div>
+        </div>
+
+        <div class="breaking-news-ticker">
+            <div class="ticker-label">LATEST:</div>
+            <div class="ticker-content">
+                <div class="ticker-item">
+                    <i class="fas fa-circle"></i>
+                    Global markets react to new economic policies
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-circle"></i>
+                    Tech giant announces revolutionary AI breakthrough
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-circle"></i>
+                    Sports league unveils new championship format
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-circle"></i>
+                    Health officials announce new vaccine developments
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending News Section -->
+    <section class="trending-news">
+        <div class="section-header reveal">
+            <h2 class="section-title"><i class="fas fa-fire"></i> Trending Now</h2>
+            <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="trending-grid">
+            <div class="trending-card reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Trending News 1">
+                <div class="trending-content">
+                    <h3><a href="#">Global Summit Addresses Climate Change Crisis</a></h3>
+                    <div class="trending-meta">
+                        <span><i class="far fa-clock"></i> 2 hours ago</span>
+                        <span><i class="far fa-eye"></i> 15.2K</span>
+                    </div>
+                </div>
+            </div>
+            <div class="trending-card reveal delay-2">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Trending News 2">
+                <div class="trending-content">
+                    <h3><a href="#">Tech Giants Announce Breakthrough in AI Research</a></h3>
+                    <div class="trending-meta">
+                        <span><i class="far fa-clock"></i> 5 hours ago</span>
+                        <span><i class="far fa-eye"></i> 12.7K</span>
+                    </div>
+                </div>
+            </div>
+            <div class="trending-card reveal delay-3">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Trending News 3">
+                <div class="trending-content">
+                    <h3><a href="#">New Economic Policies to Boost Local Industries</a></h3>
+                    <div class="trending-meta">
+                        <span><i class="far fa-clock"></i> 1 day ago</span>
+                        <span><i class="far fa-eye"></i> 9.8K</span>
+                    </div>
+                </div>
+            </div>
+            <div class="trending-card reveal delay-4">
+                <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Trending News 4">
+                <div class="trending-content">
+                    <h3><a href="#">Sports League Introduces Revolutionary Changes</a></h3>
+                    <div class="trending-meta">
+                        <span><i class="far fa-clock"></i> 2 days ago</span>
+                        <span><i class="far fa-eye"></i> 8.3K</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="news-section">
+        <h2 class="reveal">Business</h2>
+        <div class="trending-grid" data-category="business">
+            <!-- Business news will be loaded here -->
+        </div>
+    </section>
+
+    <section class="news-section">
+        <h2 class="reveal">Technology</h2>
+        <div class="trending-grid" data-category="technology">
+            <!-- Technology news will be loaded here -->
+        </div>
+    </section>
+
+
+
+    <!-- Videos Section -->
+    <section class="videos">
+        <div class="section-header reveal">
+            <h2 class="section-title">
+                <i class="fas fa-video"></i> LATEST VIDEOS
+            </h2>
+            <a href="#" class="view-all"
+                >View All <i class="fas fa-arrow-right"></i
+            ></a>
+        </div>
+        <div class="video-grid">
+            <div class="video-card reveal-scale delay-1">
+                <div class="video-thumbnail">
+                    <img
+                        src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                        alt="Video 1"
+                    />
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-content">
+                    <h3><a href="#">Exclusive Interview with Industry Leaders</a></h3>
+                    <div class="video-meta">
+                        <span><i class="far fa-clock"></i> 10:25</span>
+                        <span><i class="far fa-eye"></i> 45K</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card reveal-scale delay-2">
+                <div class="video-thumbnail">
+                    <img
+                        src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                        alt="Video 2"
+                    />
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-content">
+                    <h3><a href="#">Breaking Down the Latest Economic Policies</a></h3>
+                    <div class="video-meta">
+                        <span><i class="far fa-clock"></i> 15:42</span>
+                        <span><i class="far fa-eye"></i> 32K</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card reveal-scale delay-3">
+                <div class="video-thumbnail">
+                    <img
+                        src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                        alt="Video 3"
+                    />
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-content">
+                    <h3><a href="#">Sports Highlights of the Week</a></h3>
+                    <div class="video-meta">
+                        <span><i class="far fa-clock"></i> 8:15</span>
+                        <span><i class="far fa-eye"></i> 28K</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-content reveal">
+            <h2>Stay Updated</h2>
+            <p>
+                Subscribe to our newsletter and never miss the latest news and
+                updates.
+            </p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required />
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div class="footer-column reveal-left">
+                <h3>News Categories</h3>
+                <ul>
+                    <li>News</li>
+                    <li>Sports</li>
+                    <li>Metro Plus</li>
+                    <li>Politics</li>
+                    <li>Featured</li>
+                    <li>Latest News</li>
+                    <li>Business</li>
+                    <li>Business & Economy</li>
+                    <li>Opinion</li>
+                </ul>
+            </div>
+            <div class="footer-column reveal-left delay-1">
+                <h3>Entertainment</h3>
+                <ul>
+                    <li>Entertainment</li>
+                    <li>Auto</li>
+                    <li>Famous</li>
+                    <li>Barka Da Sallah</li>
+                    <li>Barrier Breakers</li>
+                    <li>Breaking News</li>
+                    <li>Brexit</li>
+                </ul>
+            </div>
+            <div class="footer-column reveal-left delay-2">
+                <h3>Special Features</h3>
+                <ul>
+                    <li>Columns</li>
+                    <li>Corona</li>
+                    <li>Anti-corruption</li>
+                    <li>Biafra</li>
+                    <li>Boko Haram</li>
+                    <li>Case Review</li>
+                    <li>Court News</li>
+                </ul>
+            </div>
+            <div class="footer-column reveal-left delay-3">
+                <h3>More Categories</h3>
+                <ul>
+                    <li>Court Trivia</li>
+                    <li>Campus</li>
+                    <li>Champion</li>
+                    <li>Celebrity</li>
+                    <li>City Round</li>
+                    <li>Interview</li>
+                    <li>Panorama</li>
+                    <li>Opinion</li>
+                    <li>Special Features</li>
+                </ul>
+            </div>
+            <div class="footer-column reveal-left delay-4">
+                <h3>Resources</h3>
+                <ul>
+                    <li>Spice</li>
+                    <li>Technology</li>
+                    <li>Famous Parent</li>
+                    <li>Education</li>
+                    <li>Cartoon</li>
+                    <li>Columns</li>
+                    <li>Diaspora</li>
+                    <li>Advertise</li>
+                    <li>Subscribe</li>
+                </ul>
+            </div>
+            <div class="footer-column search-subscribe reveal-right">
+                <h3>Stay Connected</h3>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search" />
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="subscribe-btn">
+                    <i class="fas fa-envelope"></i> Subscribe
+                </button>
+                <div class="footer-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ERIBS Blog. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="./javascript/index.js"></script>
+</body>
+</html>

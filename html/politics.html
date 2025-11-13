@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Politics | ERIBS Blog - Political Analysis & News</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: rgb(46, 0, 107);
+        --secondary: #e60000;
+        --accent: #ffcc00;
+        --light: #f9f9f9;
+        --dark: #111;
+        --gray: #555;
+        --light-gray: #f1f1f1;
+        --transition: all 0.3s ease;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.15);
+        --news-blue: #0066cc;
+        --news-red: #cc0000;
+        --news-green: #008450;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: var(--dark);
+        line-height: 1.6;
+        padding-top: 80px; /* Added padding to account for fixed header */
+      }
+
+
+      .main-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        border-bottom: 1px solid #ddd;
+        position: fixed; /* Changed to fixed */
+        top: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        z-index: 1000;
+        box-shadow: var(--shadow);
+      }
+
+      .logo {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        z-index: 1001;
+      }
+
+      .logo span {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--primary);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--gray);
+      }
+
+      .header-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .header-tagline {
+        font-size: 1.1rem;
+        color: var(--primary);
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+
+      .header-subtitle {
+        font-size: 0.9rem;
+        color: var(--gray);
+        max-width: 500px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .search-btn,
+      .video-btn,
+      .subscribe-btn-header {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .search-btn:hover,
+      .video-btn:hover,
+      .subscribe-btn-header:hover {
+        background-color: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      .subscribe-btn-header {
+        background-color: var(--accent);
+        color: var(--dark);
+        font-weight: 600;
+      }
+
+      /* Search Modal */
+      .search-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        padding-top: 100px;
+      }
+
+      .search-modal.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .search-container {
+        background: white;
+        width: 90%;
+        max-width: 600px;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transform: translateY(-20px);
+        transition: var(--transition);
+      }
+
+      .search-modal.active .search-container {
+        transform: translateY(0);
+      }
+
+      .search-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .search-header h3 {
+        color: var(--primary);
+      }
+
+      .close-search {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--gray);
+        transition: var(--transition);
+      }
+
+      .close-search:hover {
+        color: var(--secondary);
+      }
+
+      .search-input-group {
+        display: flex;
+        margin-bottom: 20px;
+      }
+
+      .search-input-group input {
+        flex: 1;
+        padding: 12px 15px;
+        border: 2px solid var(--light-gray);
+        border-radius: 30px 0 0 30px;
+        font-size: 1rem;
+        outline: none;
+        transition: var(--transition);
+      }
+
+      .search-input-group input:focus {
+        border-color: var(--primary);
+      }
+
+      .search-input-group button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0 20px;
+        border-radius: 0 30px 30px 0;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .search-input-group button:hover {
+        background: var(--secondary);
+      }
+
+      .search-suggestions {
+        margin-top: 15px;
+      }
+
+      .search-suggestions h4 {
+        margin-bottom: 10px;
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      .suggestion-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .suggestion-tags span {
+        background: var(--light-gray);
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .suggestion-tags span:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      /* Hamburger Menu */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1002;
+      }
+
+      .hamburger span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--primary);
+        border-radius: 3px;
+        transition: var(--transition);
+        transform-origin: center;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      /* Navigation - Your Custom Navbar */
+      .nav-bar {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+        background-color: var(--light-gray);
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        padding: 10px 5px;
+        position: sticky;
+        top: 115px;
+        z-index: 999;
+        transition: var(--transition);
+      }
+
+      .nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-bar a {
+        color: var(--dark);
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-bar a.active {
+        font-size: 1.2rem;
+        padding: 10px 14px;
+        background: rgb(46, 0, 107);
+        color: var(--light);
+        border-left: 4px solid var(--secondary);
+      }
+      .nav-bar a:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-2px);
+      }
+      .nav-bar a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: var(--transition);
+        transform: translateX(-50%);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0.50)),
+          url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 5rem 2rem;
+        height: 600px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        text-shadow: 2px 2px 10px rgb(0, 0, 0);
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero p {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        color: white;
+      }
+
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        opacity: 0.8;
+      }
+
+      /* Main Content */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: var(--primary);
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title:after {
+        content: "";
+        position: absolute;
+        width: 50%;
+        height: 4px;
+        background: var(--accent);
+        bottom: -10px;
+        left: 0;
+        border-radius: 2px;
+      }
+
+      /* Featured Articles */
+      .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+      }
+
+      .featured-card {
+        background: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .featured-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-image {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .featured-card:hover .card-image img {
+        transform: scale(1.1);
+      }
+
+      .card-content {
+        padding: 1.5rem;
+      }
+
+      .card-category {
+        display: inline-block;
+        background: var(--light-gray);
+        color: var(--primary);
+        padding: 0.3rem 0.8rem;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .card-title {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+      }
+
+      .card-excerpt {
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+      }
+
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+        color: var(--gray);
+      }
+
+      .card-author {
+        display: flex;
+        align-items: center;
+      }
+
+      .author-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        margin-right: 10px;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-weight: bold;
+      }
+
+      /* Interactive Map */
+      .map-section {
+        margin: 4rem 0;
+        background: var(--white);
+        border-radius: 10px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .map-container {
+        height: 500px;
+        background: linear-gradient(45deg, var(--light-gray), #f0f2f5);
+        border-radius: 8px;
+        margin-top: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .map-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(46, 0, 107, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+        z-index: 5;
+        transition: opacity 0.5s ease;
+      }
+
+      .map-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .map-overlay h3 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .map-overlay p {
+        max-width: 600px;
+        margin-bottom: 2rem;
+      }
+
+      .explore-btn {
+        background: var(--primary);
+        color: var(--white);
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .explore-btn:hover {
+        background: var(--secondary);
+        transform: translateY(-3px);
+      }
+
+      /* Interactive World Map */
+      .world-map {
+        width: 100%;
+        height: 100%;
+        background-image: url("https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg");
+        background-size: cover;
+        position: relative;
+        transform: scale(1);
+        transition: transform 0.5s ease;
+        cursor: grab;
+      }
+
+      .world-map.zoomed {
+        transform: scale(1.8);
+        cursor: move;
+      }
+
+      .map-point {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--news-red);
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.7);
+        animation: pulse-dot 2s infinite;
+        z-index: 10;
+        transition: all 0.3s ease;
+      }
+
+      .map-point:hover {
+        width: 12px;
+        height: 12px;
+        z-index: 20;
+      }
+
+      .map-point:hover::after {
+        content: attr(data-location);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        margin-bottom: 5px;
+        z-index: 100;
+      }
+
+      @keyframes pulse-dot {
+        0% {
+          box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 6px rgba(204, 0, 0, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(204, 0, 0, 0);
+        }
+      }
+
+      /* Map Controls */
+      .map-controls {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 15;
+      }
+
+      .map-control-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        transition: var(--transition);
+      }
+
+      .map-control-btn:hover {
+        background: white;
+        transform: scale(1.1);
+      }
+
+      /* Political Parties */
+      .parties-section {
+        margin: 4rem 0;
+      }
+
+      .parties-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .party-card {
+        background: var(--white);
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .party-card:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--accent);
+      }
+
+      .party-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .party-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--light-gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 1.8rem;
+        color: var(--primary);
+      }
+
+      .party-name {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .party-leader {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 1rem;
+      }
+
+      .party-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 1.5rem;
+      }
+
+      .party-stat {
+        text-align: center;
+      }
+
+      .party-stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .party-stat-label {
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+
+      /* Election Countdown */
+      .countdown-section {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--white);
+        padding: 3rem 2rem;
+        border-radius: 10px;
+        margin: 4rem 0;
+        text-align: center;
+      }
+
+      .countdown-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .countdown-timer {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .countdown-unit {
+        text-align: center;
+      }
+
+      .countdown-value {
+        font-size: 3rem;
+        font-weight: 700;
+        display: block;
+        line-height: 1;
+      }
+
+      .countdown-label {
+        font-size: 1rem;
+        opacity: 0.8;
+      }
+
+      .countdown-note {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+        opacity: 0.9;
+      }
+
+      /* Footer - Your Custom Footer */
+      .site-footer {
+        background-color: var(--dark);
+        color: #fff;
+        padding: 60px 20px 20px;
+      }
+
+      .footer-columns {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-column {
+        flex: 1;
+        min-width: 180px;
+        margin-bottom: 30px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: var(--accent);
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--accent);
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-column li {
+        margin: 12px 0;
+        font-size: 14px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .footer-column li:hover {
+        color: var(--accent);
+        transform: translateX(5px);
+      }
+
+      .search-subscribe {
+        max-width: 280px;
+      }
+
+      .search-bar {
+        display: flex;
+        background: #333;
+        border-radius: 30px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+
+      .search-bar input {
+        flex: 1;
+        border: none;
+        padding: 12px 15px;
+        background: #333;
+        color: #fff;
+      }
+
+      .search-bar button {
+        background: var(--primary);
+        border: none;
+        padding: 12px 15px;
+        color: white;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .search-bar button:hover {
+        background: var(--secondary);
+      }
+
+      .subscribe-btn {
+        background: var(--accent);
+        color: var(--dark);
+        padding: 12px 20px;
+        width: 100%;
+        border: none;
+        border-radius: 30px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .subscribe-btn:hover {
+        background: #ffd633;
+        transform: translateY(-2px);
+      }
+
+      .footer-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .footer-icons a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: #333;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 18px;
+        transition: var(--transition);
+      }
+
+      .footer-icons a:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        border-top: 1px solid #333;
+        padding-top: 20px;
+        margin-top: 30px;
+        font-size: 14px;
+        color: #aaa;
+      }
+
+      .footer-links {
+        margin-top: 15px;
+      }
+
+      .footer-links a {
+        color: #ccc;
+        text-decoration: none;
+        margin: 0 10px;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Back to Top Button */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: var(--transition);
+        opacity: 0;
+        visibility: hidden;
+        z-index: 1000;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .back-to-top:hover {
+        background: var(--secondary);
+        transform: translateY(-3px);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .header-center {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding-top: 140px; /* Increased padding for fixed header on mobile */
+        }
+
+        .main-header {
+          position: fixed; /* Ensure header stays fixed on mobile */
+          padding: 10px 15px;
+        }
+
+        .logo span {
+          font-size: 1.8rem;
+        }
+
+        .logo p {
+          font-size: 0.75rem;
+        }
+
+        .actions {
+          display: none;
+        }
+
+        .nav-bar {
+          top: 70px; /* Adjusted for smaller fixed header on mobile */
+          position: fixed;
+          width: 100%;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-stats {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        .countdown-timer {
+          gap: 1rem;
+        }
+
+        .countdown-value {
+          font-size: 2rem;
+        }
+
+        .footer-columns {
+          flex-direction: column;
+        }
+
+        .search-subscribe {
+          max-width: 100%;
+        }
+
+        .top-bar {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+
+        .top-bar-left {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        /* Hamburger Menu Styles for Mobile */
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-bar {
+          flex-direction: column;
+          position: fixed;
+          top: 0;
+          right: -100%;
+          width: 80%;
+          max-width: 300px;
+          height: 100vh;
+          background: white;
+          padding: 100px 20px 20px;
+          box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+          transition: right 0.3s ease;
+          z-index: 999;
+          overflow-y: auto;
+        }
+
+        .nav-bar.active {
+          right: 0;
+        }
+
+        .nav-bar a {
+          display: block;
+          padding: 15px;
+          border-bottom: 1px solid #eee;
+          margin: 0;
+          border-radius: 0;
+          font-size: 1rem;
+        }
+
+        .nav-bar a:last-child {
+          border-bottom: none;
+        }
+
+        .nav-bar a.active::after {
+          display: none;
+        }
+
+        .nav-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+          z-index: 998;
+          opacity: 0;
+          visibility: hidden;
+          transition: var(--transition);
+        }
+
+        .nav-overlay.active {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding-top: 130px; /* Adjusted for smaller screens */
+        }
+
+        .nav-bar {
+          width: 85%;
+          padding: 90px 15px 20px;
+        }
+
+        .logo span {
+          font-size: 1.6rem;
+        }
+
+        .hero {
+          padding: 3rem 1rem;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Your Complete Header with Social Media, Date, Time and Weather -->
+
+    <header class="main-header">
+      <div class="logo">
+        <span>ERIBS Blog</span>
+        <p>Most Widely Read Newspaper</p>
+      </div>
+
+      <div class="header-center">
+        <div class="header-tagline">Trusted News. Global Perspective.</div>
+        <div class="header-subtitle">
+          Bringing you the latest breaking news, in-depth analysis, and
+          comprehensive coverage from around the world
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="search-btn" id="searchBtn">
+          <i class="fas fa-search"></i> Search
+        </button>
+        <button class="video-btn"><i class="fas fa-video"></i> Videos</button>
+        <button class="subscribe-btn-header">
+          <i class="fas fa-bell"></i> Subscribe
+        </button>
+      </div>
+      <!-- Hamburger Menu Button -->
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+      <div class="search-container">
+        <div class="search-header">
+          <h3>Search News</h3>
+          <button class="close-search" id="closeSearch">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="search-input-group">
+          <input
+            type="text"
+            placeholder="Enter keywords, topics, or headlines..."
+            id="searchInput"
+          />
+          <button id="searchSubmit"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="search-suggestions">
+          <h4>Popular Searches</h4>
+          <div class="suggestion-tags">
+            <span>Politics</span>
+            <span>Elections</span>
+            <span>Government</span>
+            <span>Policy</span>
+            <span>Nigeria</span>
+            <span>Africa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Your Custom Navbar -->
+    <nav class="nav-bar" id="navBar">
+      <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="/html/new-news.html"><i class="fas fa-newspaper"></i> News</a>
+      <a href="/html/featured.html"><i class="fas fa-star"></i> Featured</a>
+      <a class="active" href="/html/politics.html"
+        ><i class="fas fa-landmark"></i> Politics</a
+      >
+      <a href="/html/agriculture.html"
+        ><i class="fas fa-tractor"></i> Agriculture</a
+      >
+      <a href="/html/business-page.html"
+        ><i class="fas fa-chart-line"></i> Business</a
+      >
+      <a href="/html/sports.html"><i class="fas fa-running"></i> Sports</a>
+      <a href="/html/healthwise.html"
+        ><i class="fas fa-heartbeat"></i> HealthWise</a
+      >
+      <a href="/html/editorial.html"><i class="fas fa-edit"></i> Editorial</a>
+      <a href="/html/videos.html"><i class="fas fa-video"></i> Videos</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Navigating the Political Landscape</h1>
+        <p>
+          In-depth analysis, unbiased reporting, and comprehensive coverage of
+          today's most pressing political issues
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">247</span>
+            <span class="stat-label">Political Analysts</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">5,280</span>
+            <span class="stat-label">Articles Published</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">92</span>
+            <span class="stat-label">Countries Covered</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Featured Articles -->
+      <h2 class="section-title">Featured Political Analysis</h2>
+      <div class="featured-grid">
+        <div class="featured-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1551135049-8a33b5883817?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+              alt="Election Analysis"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-category">Election 2024</span>
+            <h3 class="card-title">
+              How Demographic Shifts Are Reshaping the Political Map
+            </h3>
+            <p class="card-excerpt">
+              An in-depth look at population changes and their potential impact
+              on upcoming elections across the nation.
+            </p>
+            <div class="card-meta">
+              <div class="card-author">
+                <div class="author-avatar">JS</div>
+                <span>James Sullivan</span>
+              </div>
+              <span>May 15, 2023</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1586220742613-b731f66f7743?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+              alt="Policy Analysis"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-category">Policy</span>
+            <h3 class="card-title">
+              The Economic Implications of the New Climate Legislation
+            </h3>
+            <p class="card-excerpt">
+              Breaking down the costs, benefits, and potential economic
+              transformations resulting from recent climate policy changes.
+            </p>
+            <div class="card-meta">
+              <div class="card-author">
+                <div class="author-avatar">MR</div>
+                <span>Maria Rodriguez</span>
+              </div>
+              <span>May 12, 2023</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+              alt="International Relations"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-category">International</span>
+            <h3 class="card-title">
+              Shifting Alliances: The New Geopolitical Landscape
+            </h3>
+            <p class="card-excerpt">
+              How recent diplomatic moves are reshaping global power structures
+              and what it means for international stability.
+            </p>
+            <div class="card-meta">
+              <div class="card-author">
+                <div class="author-avatar">TW</div>
+                <span>Thomas Wilson</span>
+              </div>
+              <span>May 10, 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Map Section -->
+      <div class="map-section">
+        <h2 class="section-title">Global Political Heatmap</h2>
+        <p>
+          Explore political climates, recent elections, and policy changes
+          around the world with our interactive visualization.
+        </p>
+        <div class="map-container">
+          <div class="world-map" id="worldMap">
+            <!-- World map points will be added dynamically by JavaScript -->
+          </div>
+          <div class="map-overlay" id="mapOverlay">
+            <h3>Interactive Political Map</h3>
+            <p>
+              This feature displays a dynamic world map with color-coded regions
+              showing political leanings, recent election results, and policy
+              changes. Click on countries to view detailed political analysis.
+            </p>
+            <button class="explore-btn" id="exploreMap">Explore the Map</button>
+          </div>
+          <div class="map-controls">
+            <button class="map-control-btn" id="zoomIn">
+              <i class="fas fa-plus"></i>
+            </button>
+            <button class="map-control-btn" id="zoomOut">
+              <i class="fas fa-minus"></i>
+            </button>
+            <button class="map-control-btn" id="resetMap">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Political Parties Section -->
+      <div class="parties-section">
+        <h2 class="section-title">Major Political Parties</h2>
+        <div class="parties-grid">
+          <div class="party-card">
+            <div class="party-icon">
+              <i class="fas fa-democrat"></i>
+            </div>
+            <h3 class="party-name">Progressive Alliance</h3>
+            <p class="party-leader">Leader: Sarah Johnson</p>
+            <p>
+              Focus on social equality, environmental protection, and universal
+              healthcare.
+            </p>
+            <div class="party-stats">
+              <div class="party-stat">
+                <span class="party-stat-value">42%</span>
+                <span class="party-stat-label">Support</span>
+              </div>
+              <div class="party-stat">
+                <span class="party-stat-value">215</span>
+                <span class="party-stat-label">Seats</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="party-card">
+            <div class="party-icon">
+              <i class="fas fa-republican"></i>
+            </div>
+            <h3 class="party-name">Unity Coalition</h3>
+            <p class="party-leader">Leader: Michael Chen</p>
+            <p>
+              Emphasis on economic growth, national security, and traditional
+              values.
+            </p>
+            <div class="party-stats">
+              <div class="party-stat">
+                <span class="party-stat-value">38%</span>
+                <span class="party-stat-label">Support</span>
+              </div>
+              <div class="party-stat">
+                <span class="party-stat-value">198</span>
+                <span class="party-stat-label">Seats</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="party-card">
+            <div class="party-icon">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3 class="party-name">Green Future</h3>
+            <p class="party-leader">Leader: Elena Martinez</p>
+            <p>
+              Prioritizing environmental sustainability, social justice, and
+              grassroots democracy.
+            </p>
+            <div class="party-stats">
+              <div class="party-stat">
+                <span class="party-stat-value">12%</span>
+                <span class="party-stat-label">Support</span>
+              </div>
+              <div class="party-stat">
+                <span class="party-stat-value">27</span>
+                <span class="party-stat-label">Seats</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Election Countdown -->
+      <div class="countdown-section">
+        <h2 class="countdown-title">Next General Election Countdown</h2>
+        <div class="countdown-timer">
+          <div class="countdown-unit">
+            <span class="countdown-value" id="days">124</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="hours">16</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="minutes">42</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="seconds">18</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+        <p class="countdown-note">
+          Stay informed with our comprehensive election coverage, candidate
+          profiles, and policy analysis as we approach election day.
+        </p>
+      </div>
+    </div>
+
+    <!-- Your Custom Footer -->
+    <footer class="site-footer">
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h3>News Categories</h3>
+          <ul>
+            <li>World News</li>
+            <li>Politics</li>
+            <li>Technology</li>
+            <li>Business</li>
+            <li>Health</li>
+            <li>Entertainment</li>
+            <li>Sports</li>
+            <li>Science</li>
+            <li>Environment</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <ul>
+            <li>Live Updates</li>
+            <li>Newsletters</li>
+            <li>Mobile Apps</li>
+            <li>News Alerts</li>
+            <li>Archives</li>
+            <li>Fact Check</li>
+            <li>Weather</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Company</h3>
+          <ul>
+            <li>About Us</li>
+            <li>Contact</li>
+            <li>Careers</li>
+            <li>Advertise</li>
+            <li>Press</li>
+            <li>Ethics</li>
+            <li>Standards</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Support</h3>
+          <ul>
+            <li>Help Center</li>
+            <li>Feedback</li>
+            <li>Accessibility</li>
+            <li>Terms of Service</li>
+            <li>Privacy Policy</li>
+            <li>Cookie Policy</li>
+          </ul>
+        </div>
+        <div class="footer-column search-subscribe">
+          <h3>Stay Updated</h3>
+          <div class="search-bar">
+            <input type="text" placeholder="Search news..." />
+            <button><i class="fas fa-search"></i></button>
+          </div>
+          <button class="subscribe-btn">
+            <i class="fas fa-envelope"></i> Subscribe to News Alerts
+          </button>
+          <div class="footer-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 ERIBS Blog News. All rights reserved. Bringing you trusted
+          journalism from around the world.
+        </p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+      // Country coordinates data for the world map
+      const countries = [
+        { name: "Nigeria", top: "48%", left: "52%", color: "#008450" },
+        { name: "United States", top: "40%", left: "25%", color: "#0066cc" },
+        { name: "United Kingdom", top: "33%", left: "48%", color: "#1a237e" },
+        { name: "China", top: "40%", left: "72%", color: "#ffcc00" },
+        { name: "Australia", top: "68%", left: "80%", color: "#e60000" },
+        { name: "Brazil", top: "62%", left: "32%", color: "#008450" },
+        { name: "Canada", top: "30%", left: "22%", color: "#0066cc" },
+        { name: "Russia", top: "30%", left: "65%", color: "#1a237e" },
+        { name: "India", top: "45%", left: "67%", color: "#ffcc00" },
+        { name: "South Africa", top: "68%", left: "52%", color: "#008450" },
+        { name: "Germany", top: "35%", left: "49%", color: "#1a237e" },
+        { name: "France", top: "35%", left: "48%", color: "#0066cc" },
+        { name: "Japan", top: "40%", left: "78%", color: "#e60000" },
+        { name: "Mexico", top: "45%", left: "22%", color: "#008450" },
+        { name: "Argentina", top: "70%", left: "30%", color: "#0066cc" },
+        { name: "Egypt", top: "42%", left: "53%", color: "#ffcc00" },
+        { name: "Kenya", top: "50%", left: "55%", color: "#008450" },
+        { name: "Saudi Arabia", top: "42%", left: "58%", color: "#1a237e" },
+        { name: "Turkey", top: "38%", left: "55%", color: "#e60000" },
+        { name: "Indonesia", top: "55%", left: "75%", color: "#ffcc00" },
+        { name: "Pakistan", top: "42%", left: "64%", color: "#008450" },
+        { name: "Bangladesh", top: "45%", left: "68%", color: "#0066cc" },
+        { name: "Vietnam", top: "48%", left: "72%", color: "#e60000" },
+        { name: "Thailand", top: "50%", left: "70%", color: "#1a237e" },
+        { name: "South Korea", top: "40%", left: "76%", color: "#0066cc" },
+        { name: "Italy", top: "37%", left: "49%", color: "#008450" },
+        { name: "Spain", top: "38%", left: "46%", color: "#e60000" },
+        { name: "Ukraine", top: "34%", left: "53%", color: "#ffcc00" },
+        { name: "Poland", top: "34%", left: "51%", color: "#1a237e" },
+        { name: "Netherlands", top: "34%", left: "48%", color: "#0066cc" },
+        { name: "Belgium", top: "34%", left: "48%", color: "#008450" },
+        { name: "Sweden", top: "30%", left: "50%", color: "#0066cc" },
+        { name: "Norway", top: "28%", left: "50%", color: "#1a237e" },
+        { name: "Finland", top: "28%", left: "53%", color: "#008450" },
+        { name: "Greece", top: "38%", left: "52%", color: "#e60000" },
+        { name: "Portugal", top: "38%", left: "45%", color: "#ffcc00" },
+        { name: "Ireland", top: "33%", left: "46%", color: "#008450" },
+        { name: "Switzerland", top: "36%", left: "49%", color: "#e60000" },
+        { name: "Austria", top: "36%", left: "50%", color: "#1a237e" },
+        { name: "Czech Republic", top: "35%", left: "50%", color: "#0066cc" },
+        { name: "Hungary", top: "36%", left: "51%", color: "#008450" },
+        { name: "Romania", top: "36%", left: "52%", color: "#e60000" },
+        { name: "Bulgaria", top: "37%", left: "52%", color: "#ffcc00" },
+        { name: "Serbia", top: "37%", left: "51%", color: "#1a237e" },
+        { name: "Croatia", top: "37%", left: "50%", color: "#0066cc" },
+        { name: "Slovakia", top: "35%", left: "51%", color: "#008450" },
+        { name: "Slovenia", top: "36%", left: "50%", color: "#e60000" },
+        { name: "Lithuania", top: "32%", left: "52%", color: "#ffcc00" },
+        { name: "Latvia", top: "31%", left: "52%", color: "#1a237e" },
+        { name: "Estonia", top: "30%", left: "53%", color: "#0066cc" },
+        { name: "Denmark", top: "32%", left: "49%", color: "#008450" },
+        { name: "Iceland", top: "26%", left: "43%", color: "#e60000" },
+        { name: "Malta", top: "40%", left: "50%", color: "#ffcc00" },
+        { name: "Cyprus", top: "39%", left: "54%", color: "#1a237e" },
+        { name: "Luxembourg", top: "35%", left: "48%", color: "#0066cc" },
+        { name: "Monaco", top: "37%", left: "48%", color: "#008450" },
+        { name: "Liechtenstein", top: "36%", left: "49%", color: "#e60000" },
+        { name: "San Marino", top: "37%", left: "49%", color: "#ffcc00" },
+        { name: "Andorra", top: "37%", left: "47%", color: "#1a237e" },
+        { name: "Vatican City", top: "38%", left: "49%", color: "#0066cc" },
+      ];
+
+      // Hamburger Menu Functionality
+      function initializeHamburgerMenu() {
+        const hamburger = document.getElementById("hamburger");
+        const navBar = document.getElementById("navBar");
+        const navOverlay = document.getElementById("navOverlay");
+        const closeMenu = document.querySelector(".close-menu");
+
+        if (!hamburger || !navBar || !navOverlay) {
+          console.log("Hamburger menu elements not found");
+          return;
+        }
+
+        function toggleMenu() {
+          hamburger.classList.toggle("active");
+          navBar.classList.toggle("active");
+          navOverlay.classList.toggle("active");
+          document.body.style.overflow = navBar.classList.contains("active")
+            ? "hidden"
+            : "";
+        }
+
+        hamburger.addEventListener("click", toggleMenu);
+        navOverlay.addEventListener("click", toggleMenu);
+
+        if (closeMenu) {
+          closeMenu.addEventListener("click", toggleMenu);
+        }
+
+        // Close menu when clicking on nav links (mobile only)
+        const navLinks = document.querySelectorAll(
+          ".nav-bar a:not(.close-menu)"
+        );
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768) {
+              toggleMenu();
+            }
+          });
+        });
+      }
+
+      // Interactive Map Functionality
+      function initializeInteractiveMap() {
+        const exploreBtn = document.getElementById("exploreMap");
+        const mapOverlay = document.getElementById("mapOverlay");
+        const worldMap = document.getElementById("worldMap");
+        const zoomInBtn = document.getElementById("zoomIn");
+        const zoomOutBtn = document.getElementById("zoomOut");
+        const resetMapBtn = document.getElementById("resetMap");
+
+        // Add all countries to the map
+        countries.forEach((country) => {
+          const point = document.createElement("div");
+          point.className = "map-point";
+          point.style.top = country.top;
+          point.style.left = country.left;
+          point.style.backgroundColor = country.color;
+          point.setAttribute("data-location", country.name);
+          worldMap.appendChild(point);
+        });
+
+        if (exploreBtn && mapOverlay) {
+          exploreBtn.addEventListener("click", function () {
+            // Hide the overlay
+            mapOverlay.classList.add("hidden");
+
+            // Zoom in the map after a short delay
+            setTimeout(() => {
+              worldMap.classList.add("zoomed");
+            }, 500);
+          });
+        }
+
+        // Add click functionality to map points
+        worldMap.addEventListener("click", function (e) {
+          if (e.target.classList.contains("map-point")) {
+            const location = e.target.getAttribute("data-location");
+            alert(
+              `Loading political analysis for ${location}...\n\nThis would display detailed information about the political climate, recent elections, and policy changes in ${location}.`
+            );
+          }
+        });
+
+        // Map zoom controls
+        let currentScale = 1;
+
+        zoomInBtn.addEventListener("click", function () {
+          currentScale += 0.2;
+          worldMap.style.transform = `scale(${currentScale})`;
+        });
+
+        zoomOutBtn.addEventListener("click", function () {
+          currentScale = Math.max(0.5, currentScale - 0.2);
+          worldMap.style.transform = `scale(${currentScale})`;
+        });
+
+        resetMapBtn.addEventListener("click", function () {
+          currentScale = 1;
+          worldMap.style.transform = `scale(${currentScale})`;
+          worldMap.classList.remove("zoomed");
+          mapOverlay.classList.remove("hidden");
+        });
+
+        // Draggable map functionality
+        let isDragging = false;
+        let startX, startY, scrollLeft, scrollTop;
+
+        worldMap.addEventListener("mousedown", (e) => {
+          if (worldMap.classList.contains("zoomed")) {
+            isDragging = true;
+            worldMap.style.cursor = "grabbing";
+            startX = e.pageX - worldMap.offsetLeft;
+            startY = e.pageY - worldMap.offsetTop;
+            scrollLeft = worldMap.scrollLeft;
+            scrollTop = worldMap.scrollTop;
+          }
+        });
+
+        worldMap.addEventListener("mouseleave", () => {
+          isDragging = false;
+          worldMap.style.cursor = "grab";
+        });
+
+        worldMap.addEventListener("mouseup", () => {
+          isDragging = false;
+          worldMap.style.cursor = "grab";
+        });
+
+        worldMap.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          const x = e.pageX - worldMap.offsetLeft;
+          const y = e.pageY - worldMap.offsetTop;
+          const walkX = (x - startX) * 2;
+          const walkY = (y - startY) * 2;
+          worldMap.scrollLeft = scrollLeft - walkX;
+          worldMap.scrollTop = scrollTop - walkY;
+        });
+      }
+
+      // Countdown Timer
+      function updateCountdown() {
+        const electionDate = new Date("November 5, 2024 00:00:00").getTime();
+        const now = new Date().getTime();
+        const timeLeft = electionDate - now;
+
+        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+      }
+
+      // Initialize everything when DOM is loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize hamburger menu
+        initializeHamburgerMenu();
+
+        // Initialize date and time
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+
+        // Initialize search modal
+        initializeSearchModal();
+
+        // Initialize interactive map
+        initializeInteractiveMap();
+
+        // Initialize countdown
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Card hover effects
+        const cards = document.querySelectorAll(".featured-card, .party-card");
+        cards.forEach((card) => {
+          card.addEventListener("mouseenter", () => {
+            card.style.transform = "translateY(-10px)";
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "translateY(0)";
+          });
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById("backToTop");
+        if (backToTopButton) {
+          window.addEventListener("scroll", () => {
+            if (window.pageYOffset > 300) {
+              backToTopButton.classList.add("show");
+            } else {
+              backToTopButton.classList.remove("show");
+            }
+          });
+
+          backToTopButton.addEventListener("click", () => {
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
+          });
+        }
+      });
+
+      function updateDateTime() {
+        const now = new Date();
+        const options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        const dateString = now.toLocaleDateString("en-US", options);
+        document.getElementById("currentDate").textContent = dateString;
+
+        const timeString = now.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        });
+        document.getElementById("currentTime").textContent = timeString;
+      }
+
+      function initializeSearchModal() {
+        const searchBtn = document.getElementById("searchBtn");
+        const searchModal = document.getElementById("searchModal");
+        const closeSearch = document.getElementById("closeSearch");
+        const searchInput = document.getElementById("searchInput");
+        const searchSubmit = document.getElementById("searchSubmit");
+        const suggestionTags = document.querySelectorAll(
+          ".suggestion-tags span"
+        );
+
+        if (!searchBtn) return;
+
+        searchBtn.addEventListener("click", () => {
+          searchModal.classList.add("active");
+          searchInput.focus();
+        });
+
+        closeSearch.addEventListener("click", () => {
+          searchModal.classList.remove("active");
+        });
+
+        searchModal.addEventListener("click", (e) => {
+          if (e.target === searchModal) {
+            searchModal.classList.remove("active");
+          }
+        });
+
+        searchSubmit.addEventListener("click", performSearch);
+        searchInput.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") performSearch();
+        });
+
+        suggestionTags.forEach((tag) => {
+          tag.addEventListener("click", () => {
+            searchInput.value = tag.textContent;
+            performSearch();
+          });
+        });
+
+        function performSearch() {
+          const query = searchInput.value.trim();
+          if (query) {
+            alert(`Searching for: ${query}`);
+            searchModal.classList.remove("active");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

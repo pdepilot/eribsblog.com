@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports | ERIBS Blog - Live Football Updates</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/sport.css">
+</head>
+
+<body>
+    <!-- Header section -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="date-time">
+                <span id="currentDate">Monday, January 1, 2025</span>
+                <span id="currentTime">12:00 PM</span>
+            </div>
+        </div>
+        
+        <!-- Weather Ticker -->
+        <div class="weather-ticker-container">
+            <div class="weather-ticker" id="weatherTicker">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <header class="main-header">
+        <div class="logo">
+            <span>ERIBS Blog</span>
+            <p>Most Widely Read Newspaper</p>
+        </div>
+        
+        <div class="header-center">
+            <div class="header-tagline">Trusted News. Global Perspective.</div>
+            <div class="header-subtitle">Bringing you the latest breaking news, in-depth analysis, and comprehensive coverage from around the world</div>
+        </div>
+        
+        <div class="actions">
+            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            <button class="video-btn"><i class="fas fa-video"></i> Videos</button>
+            <button class="subscribe-btn-header"><i class="fas fa-bell"></i> Subscribe</button>
+        </div>
+        
+        <!-- Hamburger Menu Button -->
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-bar" id="navBar">
+      <!-- Mobile Menu Close Button -->
+      <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="/html/new-news.html"><i class="fas fa-newspaper"></i> News</a>
+      <a href="/html/featured.html"><i class="fas fa-star"></i> Featured</a>
+      <a href="/html/politics.html"><i class="fas fa-landmark"></i> Politics</a>
+      <a href="/html/agriculture.html"><i class="fas fa-tractor"></i> Agriculture</a>
+      <a href="/html/business-page.html"><i class="fas fa-chart-line"></i> Business</a>
+      <a class="active" href="/html/sports.html"><i class="fas fa-running"></i> Sports</a>
+      <a href="/html/healthwise.html"><i class="fas fa-heartbeat"></i> HealthWise</a>
+      <a href="/html/editorial.html"><i class="fas fa-edit"></i> Editorial</a>
+      <a href="/html/videos.html"><i class="fas fa-video"></i> Videos</a>
+    </nav>
+
+    <!-- Live Football Ticker -->
+    <div class="football-ticker">
+        <div class="football-ticker-wrapper" id="footballTicker">
+            <!-- Dynamic content will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Football Hero Section -->
+    <section class="football-hero">
+        <!-- Particle Background -->
+        <div class="particles-container" id="particlesContainer"></div>
+        
+        <div class="football-hero-content">
+            <h1>Live Football Updates</h1>
+            <p>Real-time scores, match statistics, and breaking news from top leagues around the world</p>
+            <button class="refresh-btn" id="refreshAllData">
+                <i class="fas fa-sync-alt"></i> Refresh All Data
+            </button>
+        </div>
+    </section>
+
+    <!-- Live Matches Section -->
+    <section class="live-matches-section">
+        <div class="matches-header">
+            <h2 class="matches-title">Live Football Matches</h2>
+            <p class="matches-subtitle">Follow your favorite teams with real-time updates and statistics</p>
+            <div class="last-updated" id="matchesLastUpdated"></div>
+            <button class="refresh-btn" id="refreshMatches">
+                <i class="fas fa-sync-alt"></i> Refresh Matches
+            </button>
+        </div>
+        
+        <div class="leagues-tabs">
+            <div class="league-tab active" data-league="premier-league">Premier League</div>
+            <div class="league-tab" data-league="la-liga">La Liga</div>
+            <div class="league-tab" data-league="serie-a">Serie A</div>
+            <div class="league-tab" data-league="bundesliga">Bundesliga</div>
+            <div class="league-tab" data-league="ligue-1">Ligue 1</div>
+            <div class="league-tab" data-league="african">African Leagues</div>
+        </div>
+        
+        <div class="matches-grid" id="matchesContainer">
+            <!-- Dynamic content will be inserted here -->
+        </div>
+    </section>
+
+    <!-- Leagues Standings -->
+    <section class="standings-section">
+        <div class="standings-header">
+            <h2 class="standings-title">League Standings</h2>
+            <p class="standings-subtitle">Current rankings and team statistics from top football leagues</p>
+            <div class="last-updated" id="standingsLastUpdated"></div>
+            <button class="refresh-btn" id="refreshStandings">
+                <i class="fas fa-sync-alt"></i> Refresh Standings
+            </button>
+        </div>
+        
+        <div class="standings-container">
+            <div class="standings-table" id="standingsTable">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Football Leagues</h3>
+                <ul>
+                    <li>Premier League</li>
+                    <li>La Liga</li>
+                    <li>Serie A</li>
+                    <li>Bundesliga</li>
+                    <li>Ligue 1</li>
+                    <li>Champions League</li>
+                    <li>Europa League</li>
+                    <li>African Leagues</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>African Football</h3>
+                <ul>
+                    <li>AFCON</li>
+                    <li>CAF Champions League</li>
+                    <li>NPFL (Nigeria)</li>
+                    <li>PSL (South Africa)</li>
+                    <li>Egyptian Premier</li>
+                    <li>Ghana Premier</li>
+                    <li>Kenyan Premier</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact</li>
+                    <li>Careers</li>
+                    <li>Advertise</li>
+                    <li>Press</li>
+                    <li>Ethics</li>
+                    <li>Standards</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Feedback</li>
+                    <li>Accessibility</li>
+                    <li>Terms of Service</li>
+                    <li>Privacy Policy</li>
+                    <li>Cookie Policy</li>
+                </ul>
+            </div>
+            <div class="footer-column search-subscribe">
+                <h3>Stay Updated</h3>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search football news..." />
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="subscribe-btn"><i class="fas fa-bell"></i> Subscribe to Match Alerts</button>
+                <div class="footer-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ERIBS Blog Sports. All rights reserved. Bringing you comprehensive football coverage from Nigeria, Africa and around the world.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="/javascript/sport.js"></script>
+</body>
+</html>

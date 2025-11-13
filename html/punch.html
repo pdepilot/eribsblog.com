@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PUNCH — Business</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --punch-red: #e60000;
+      --text-dark: #111;
+      --muted: #666;
+      --page-max: 1200px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: var(--text-dark);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Top stripe */
+    .top-stripe {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px;
+      border-bottom: 1px solid #eee;
+      background: #f9f9f9;
+      font-size: 14px;
+    }
+
+    .left-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social {
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .social:hover {
+      color: var(--punch-red);
+    }
+
+    .subscribe {
+      background: var(--punch-red);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .subscribe:hover {
+      background: #c40000;
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 2px solid #eee;
+      max-width: var(--page-max);
+      margin: 0 auto;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .logo-accent {
+      font-weight: 800;
+      color: var(--punch-red);
+      font-size: 34px;
+      letter-spacing: 1px;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .main-nav ul {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 600;
+      padding: 6px 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .main-nav a:hover {
+      color: var(--punch-red);
+    }
+
+    .main-nav .active a {
+      color: var(--punch-red);
+    }
+
+    .main-nav .active a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      background: var(--punch-red);
+    }
+
+    /* Page heading */
+    .page-heading {
+      max-width: var(--page-max);
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 22px;
+    }
+
+    .page-heading .square {
+      width: 18px;
+      height: 18px;
+      background: var(--punch-red);
+      border-radius: 3px;
+    }
+
+    .page-heading h1 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: .2px;
+    }
+
+    /* Layout */
+    .container {
+      display: grid;
+      grid-template-columns: 300px 1fr 320px;
+      gap: 28px;
+      max-width: var(--page-max);
+      margin: 18px auto 80px;
+      padding: 0 22px;
+      align-items: start;
+    }
+
+    /* Left list */
+    .left-list ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .left-list li {
+      display: flex;
+      flex-direction: column;
+      padding: 18px 0;
+      border-bottom: 1px solid #f0f0f0;
+      position: relative;
+      padding-left: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .left-list li.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .left-list li::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--punch-red);
+      position: absolute;
+      left: 0;
+      top: 26px;
+    }
+
+    .left-list .date {
+      color: var(--punch-red);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .left-list .article-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #111;
+      transition: var(--transition);
+    }
+
+    .left-list .article-title a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .left-list .article-title:hover {
+      color: var(--punch-red);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .hero.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-image-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      min-height: 320px;
+      transition: transform .6s ease;
+    }
+
+    .hero-image-wrap:hover .hero-image {
+      transform: scale(1.03);
+    }
+
+    .hero-headline h2 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.05;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: 0;
+      transition: var(--transition);
+    }
+
+    .hero-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero-link:hover .hero-headline h2 {
+      color: var(--punch-red);
+    }
+
+    /* Right stories */
+    .right-stories {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .right-stories .story {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid #f1f1f1;
+      padding-bottom: 12px;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .right-stories .story.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .right-stories img {
+      width: 100px;
+      height: 66px;
+      object-fit: cover;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .right-stories .story:hover img {
+      transform: scale(1.05);
+    }
+
+    .right-stories .meta h4 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .right-stories .story:hover .meta h4 {
+      color: var(--punch-red);
+    }
+
+    .right-stories .cat {
+      color: var(--punch-red);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .right-stories .story {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Breaking News Ticker */
+    .breaking-news {
+      background: var(--punch-red);
+      color: white;
+      padding: 10px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .breaking-news-content {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      animation: ticker 30s linear infinite;
+    }
+
+    .breaking-label {
+      background: #111;
+      color: white;
+      padding: 4px 12px;
+      font-weight: 700;
+      margin-right: 20px;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid #eee;
+      padding: 18px 22px;
+      text-align: center;
+      color: var(--muted);
+      background: #f9f9f9;
+    }
+
+    /* Trending Topics */
+    .trending-topics {
+      max-width: var(--page-max);
+      margin: 20px auto;
+      padding: 0 22px;
+    }
+
+    .topics-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topic-tag {
+      background: #f0f0f0;
+      color: var(--text-dark);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .topic-tag:hover {
+      background: var(--punch-red);
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .container {
+        grid-template-columns: 260px 1fr 300px;
+        gap: 20px;
+      }
+      .hero-headline h2 {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main-nav {
+        display: none;
+      }
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .page-heading h1 {
+        font-size: 28px;
+      }
+      .left-list {
+        order: 2;
+      }
+      .hero {
+        order: 1;
+      }
+      .right-stories {
+        order: 3;
+      }
+      .hero-image {
+        min-height: 240px;
+      }
+      .left-list li {
+        padding-left: 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .top-stripe {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      .site-header {
+        padding: 12px;
+      }
+      .logo-accent {
+        font-size: 26px;
+      }
+      .page-heading {
+        padding: 0 12px;
+      }
+      .container {
+        padding: 0 12px;
+      }
+      .hero-headline h2 {
+        font-size: 22px;
+      }
+      .left-list .article-title {
+        font-size: 16px;
+      }
+      .right-stories img {
+        width: 88px;
+        height: 60px;
+      }
+    }
+
+    /* Scroll to top button */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--punch-red);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 99;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .scroll-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-to-top:hover {
+      background: #c40000;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Breaking News Ticker -->
+  <div class="breaking-news">
+    <div class="breaking-news-content">
+      <span class="breaking-label">BREAKING NEWS</span>
+      <span>Nigerian startups attract $150m in Q3 funding • CBN announces new monetary policy • Stock market sees 2.5% growth in banking sector</span>
+    </div>
+  </div>
+
+  <div class="top-stripe">
+    <div class="left-icons">
+      <span class="social"><i class="fas fa-search"></i></span>
+      <span class="social"><i class="fas fa-camera"></i></span>
+      <span class="social"><i class="fab fa-facebook-f"></i></span>
+      <span class="social"><i class="fab fa-linkedin-in"></i></span>
+      <span class="social"><i class="fab fa-twitter"></i></span>
+      <span class="social"><i class="fab fa-youtube"></i></span>
+    </div>
+    <div class="right-sub">
+      <button class="subscribe">Subscribe: Punch E-Paper</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-accent">PUNCH</span>
+      <div class="tagline">Most Widely Read Newspaper</div>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">News</a></li>
+        <li class="active"><a href="#">Business</a></li>
+        <li><a href="#">Sports</a></li>
+        <li><a href="#">Editorial</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Trending Topics -->
+  <div class="trending-topics">
+    <div class="topics-container">
+      <a href="#" class="topic-tag">Economy</a>
+      <a href="#" class="topic-tag">Banking</a>
+      <a href="#" class="topic-tag">Startups</a>
+      <a href="#" class="topic-tag">Oil & Gas</a>
+      <a href="#" class="topic-tag">Technology</a>
+      <a href="#" class="topic-tag">Agriculture</a>
+      <a href="#" class="topic-tag">Finance</a>
+      <a href="#" class="topic-tag">Markets</a>
+    </div>
+  </div>
+
+  <div class="page-heading">
+    <div class="square"></div>
+    <h1>Business</h1>
+  </div>
+
+  <main class="container">
+    <!-- Left column -->
+    <aside class="left-list">
+      <ul>
+        <li>
+          <div class="date">5th October 2025</div>
+          <h3 class="article-title">
+            <a href="article2.html">Nigeria gets $876 m USAID support, third in Africa</a>
+          </h3>
+        </li>
+        <li>
+          <div class="date">5th October 2025</div>
+          <h3 class="article-title">
+            <a href="article3.html">Power sector shows little progress despite reforms, says NSE</a>
+          </h3>
+        </li>
+        <li>
+          <div class="date">5th October 2025</div>
+          <h3 class="article-title">
+            <a href="article4.html">Cash outside banks shrinks to ₦4.45 tn</a>
+          </h3>
+        </li>
+        <li>
+          <div class="date">5th October 2025</div>
+          <h3 class="article-title">
+            <a href="article5.html">Oyetola: Marine and Blue Economy to overtake crude oil earnings</a>
+          </h3>
+        </li>
+        <li>
+          <div class="date">5th October 2025</div>
+          <h3 class="article-title">
+            <a href="article9.html">FX backlog clearance, transparency lift reserves — CBN Gov</a>
+          </h3>
+        </li>
+        <li>
+          <div class="date">5th October 2025</div>
+          <h3 class="article-title">
+            <a href="article9.html">Nigerian startups attract $150m in Q3 funding</a>
+          </h3>
+        </li>
+        <li>
+          <div class="date">5th October 2025</div>
+          <h3 class="article-title">
+            <a href="article9.html">Dangote Refinery begins production, targets 650,000 bpd</a>
+          </h3>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Center hero -->
+    <section class="hero">
+      <a href="../html/article1.html" class="hero-link">
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Banks and loans" class="hero-image" />
+        </div>
+        <article class="hero-headline">
+          <h2>Banks must disclose loans to women-led firms — Sanu</h2>
+        </article>
+      </a>
+    </section>
+
+    <!-- Right column -->
+    <aside class="right-stories">
+      <a href="article6.html" class="story">
+        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1065&q=80" alt="NAFDAC" />
+        <div class="meta">
+          <h4>NAFDAC mandates food companies to reduce fats</h4>
+          <span class="cat">Business</span>
+        </div>
+      </a>
+
+      <a href="article7.html" class="story">
+        <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80" alt="Tinubu" />
+        <div class="meta">
+          <h4>Tinubu commends Kresta Laurel Limited at 35</h4>
+          <span class="cat">Business</span>
+        </div>
+      </a>
+
+      <a href="article8.html" class="story">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1011&q=80" alt="Spiro" />
+        <div class="meta">
+          <h4>Spiro champions sustainability with Lagos E1 Grand Prix</h4>
+          <span class="cat">Business</span>
+        </div>
+      </a>
+
+      <a href="article8.html" class="story">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Manufacturing" />
+        <div class="meta">
+          <h4>Manufacturing sector records 7% growth in Q3</h4>
+          <span class="cat">Business</span>
+        </div>
+      </a>
+
+      <a href="article8.html" class="story">
+        <img src="https://images.unsplash.com/photo-1563013541-2dcc5c28701f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Agriculture" />
+        <div class="meta">
+          <h4>Agriculture exports rise by 12% despite challenges</h4>
+          <span class="cat">Business</span>
+        </div>
+      </a>
+
+      <a href="article8.html" class="story">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Real Estate" />
+        <div class="meta">
+          <h4>Real estate market shows signs of recovery in major cities</h4>
+          <span class="cat">Business</span>
+        </div>
+      </a>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div>© PUNCH — Business • 2025</div>
+  </footer>
+
+  <!-- Scroll to top button -->
+  <div class="scroll-to-top">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <script>
+    // Reveal on scroll functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Elements to reveal on scroll
+      const revealElements = document.querySelectorAll('.left-list li, .hero, .right-stories .story');
+      
+      // Scroll to top button
+      const scrollToTopBtn = document.querySelector('.scroll-to-top');
+      
+      // Function to check if element is in viewport
+      function isInViewport(element) {
+        const rect = element.getBoundingClientRect();
+        return (
+          rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.85
+        );
+      }
+      
+      // Function to handle scroll events
+      function handleScroll() {
+        // Check scroll position for reveal elements
+        revealElements.forEach(element => {
+          if (isInViewport(element)) {
+            element.classList.add('revealed');
+          }
+        });
+        
+        // Show/hide scroll to top button
+        if (window.pageYOffset > 300) {
+          scrollToTopBtn.classList.add('visible');
+        } else {
+          scrollToTopBtn.classList.remove('visible');
+        }
+      }
+      
+      // Initial check on page load
+      handleScroll();
+      
+      // Add scroll event listener
+      window.addEventListener('scroll', handleScroll);
+      
+      // Scroll to top functionality
+      scrollToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // Mobile menu toggle (for future implementation)
+      const mobileMenuToggle = document.createElement('button');
+      mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      mobileMenuToggle.classList.add('mobile-menu-toggle');
+      
+      // Add mobile menu toggle to header for smaller screens
+      if (window.innerWidth <= 900) {
+        document.querySelector('.site-header').appendChild(mobileMenuToggle);
+        
+        mobileMenuToggle.addEventListener('click', function() {
+          const nav = document.querySelector('.main-nav');
+          nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+      }
+      
+      // Hero image click functionality
+      const heroImage = document.querySelector('.hero-image');
+      if (heroImage) {
+        heroImage.addEventListener('click', function() {
+          const overlay = document.createElement('div');
+          overlay.style.position = 'fixed';
+          overlay.style.inset = '0';
+          overlay.style.background = 'rgba(0,0,0,0.7)';
+          overlay.style.display = 'flex';
+          overlay.style.alignItems = 'center';
+          overlay.style.justifyContent = 'center';
+          overlay.style.zIndex = '9999';
+          
+          const img = document.createElement('img');
+          img.src = heroImage.src;
+          img.style.maxWidth = '90%';
+          img.style.maxHeight = '90%';
+          img.style.boxShadow = '0 8px 30px rgba(0,0,0,0.6)';
+          img.style.borderRadius = '6px';
+          
+          overlay.appendChild(img);
+          overlay.addEventListener('click', () => overlay.remove());
+          document.body.appendChild(overlay);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

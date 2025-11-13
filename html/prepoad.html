@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarlingFM - Loading...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .preloader-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Radio Waves Animation */
+        .radio-waves {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave {
+            position: absolute;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: radioWave 3s ease-out infinite;
+        }
+
+        .wave:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0s;
+        }
+
+        .wave:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0.5s;
+        }
+
+        .wave:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 1s;
+        }
+
+        .wave:nth-child(4) {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 1.5s;
+        }
+
+        @keyframes radioWave {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+                border-color: rgba(255, 255, 255, 0.8);
+            }
+            50% {
+                opacity: 0.5;
+                border-color: rgba(255, 255, 255, 0.4);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Sound Visualizer */
+        .sound-visualizer {
+            display: flex;
+            align-items: end;
+            gap: 4px;
+            height: 60px;
+            margin-bottom: 30px;
+            z-index: 10;
+        }
+
+        .bar {
+            width: 6px;
+            background: linear-gradient(to top, #ff6b6b, #4ecdc4, #45b7d1);
+            border-radius: 3px;
+            animation: soundWave 1.2s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { animation-delay: 0s; height: 20px; }
+        .bar:nth-child(2) { animation-delay: 0.1s; height: 35px; }
+        .bar:nth-child(3) { animation-delay: 0.2s; height: 25px; }
+        .bar:nth-child(4) { animation-delay: 0.3s; height: 45px; }
+        .bar:nth-child(5) { animation-delay: 0.4s; height: 30px; }
+        .bar:nth-child(6) { animation-delay: 0.5s; height: 50px; }
+        .bar:nth-child(7) { animation-delay: 0.6s; height: 35px; }
+        .bar:nth-child(8) { animation-delay: 0.7s; height: 40px; }
+        .bar:nth-child(9) { animation-delay: 0.8s; height: 25px; }
+        .bar:nth-child(10) { animation-delay: 0.9s; height: 30px; }
+
+        @keyframes soundWave {
+            0%, 100% {
+                transform: scaleY(0.3);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        /* FM Frequency Display */
+        .frequency-display {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+
+        .frequency {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: frequencyPulse 2s ease-in-out infinite;
+        }
+
+        .station-name {
+            font-size: 24px;
+            margin-top: 10px;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        @keyframes frequencyPulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        /* Loading Text */
+        .loading-text {
+            position: absolute;
+            bottom: 50px;
+            color: white;
+            font-size: 18px;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .loading-dots {
+            display: inline-block;
+            animation: dotsAnimation 1.5s infinite;
+        }
+
+        @keyframes dotsAnimation {
+            0%, 20% {
+                content: '.';
+            }
+            40% {
+                content: '..';
+            }
+            60%, 100% {
+                content: '...';
+            }
+        }
+
+        /* Ghana Colors Accent */
+        .ghana-colors {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .color-stripe {
+            width: 30px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .color-stripe:nth-child(1) { background: #ff0000; } /* Red */
+        .color-stripe:nth-child(2) { background: #ffff00; } /* Yellow */
+        .color-stripe:nth-child(3) { background: #006b3c; } /* Green */
+        .color-stripe:nth-child(4) { background: #000000; } /* Black */
+
+        /* Pulse Effect */
+        .pulse-center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: centerPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes centerPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.7;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .preloader-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .frequency {
+                font-size: 36px;
+            }
+            
+            .station-name {
+                font-size: 18px;
+            }
+            
+            .sound-visualizer {
+                height: 40px;
+            }
+            
+            .bar {
+                width: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="preloader-container">
+        <!-- Ghana Colors Accent -->
+        <div class="ghana-colors">
+            <div class="color-stripe"></div>
+            <div class="color-stripe"></div>
+            <div class="color-stripe"></div>
+            <div class="color-stripe"></div>
+        </div>
+
+        <!-- Radio Waves -->
+        <div class="radio-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+
+        <!-- Pulse Center -->
+        <div class="pulse-center"></div>
+
+        <!-- Sound Visualizer -->
+        <div class="sound-visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Frequency Display -->
+        <div class="frequency-display">
+            <div class="frequency">90.9 MHz</div>
+            <div class="station-name">DarlingFM</div>
+        </div>
+
+        <!-- Loading Text -->
+        <div class="loading-text">
+            Tuning in<span class="loading-dots">...</span>
+        </div>
+    </div>
+
+    <script>
+        // Simulate loading progress
+        let loadingProgress = 0;
+        const loadingText = document.querySelector('.loading-text');
+        
+        const loadingMessages = [
+            "Tuning in...",
+            "Connecting to DarlingFM...",
+            "Loading your favorite station...",
+            "Preparing broadcast...",
+            "Almost ready..."
+        ];
+
+        let messageIndex = 0;
+        
+        const updateLoadingMessage = () => {
+            loadingText.innerHTML = loadingMessages[messageIndex] + '<span class="loading-dots">...</span>';
+            messageIndex = (messageIndex + 1) % loadingMessages.length;
+        };
+
+        // Change loading message every 2 seconds
+        setInterval(updateLoadingMessage, 2000);
+
+        // Add interactive sound effect on click
+        document.addEventListener('click', () => {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.animationDuration = '0.3s';
+                    setTimeout(() => {
+                        bar.style.animationDuration = '1.2s';
+                    }, 300);
+                }, index * 50);
+            });
+        });
+
+        // Simulate page load completion
+        setTimeout(() => {
+            console.log('DarlingFM preloader complete - ready to broadcast!');
+            // Here you could add code to transition to the main website
+        }, 8000);
+    </script>
+</body>
+</html>
